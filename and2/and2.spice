@@ -1,0 +1,30 @@
+* NGSPICE file created from and2.ext - technology: scmos
+
+.subckt and2 A B Y VDD GND
+M1000 Y a_7_84# GND GND nfet w=2.25u l=0.18u
++  ad=1.0125p pd=5.4u as=3.0375p ps=15.3u
+M1001 Y a_7_84# VDD VDD pfet w=4.5u l=0.18u
++  ad=2.025p pd=9.9u as=6.075p ps=29.7u
+M1002 a_7_10# B GND GND nfet w=4.5u l=0.18u
++  ad=2.43p pd=10.08u as=0p ps=0u
+M1003 a_7_84# A a_7_10# GND nfet w=4.5u l=0.18u
++  ad=2.025p pd=9.9u as=0p ps=0u
+M1004 a_7_84# B VDD VDD pfet w=4.5u l=0.18u
++  ad=2.43p pd=10.08u as=0p ps=0u
+M1005 VDD A a_7_84# VDD pfet w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 GND B 0.21fF
+C1 a_7_84# B 0.05fF
+C2 GND A 0.23fF
+C3 a_7_84# A 0.26fF
+C4 a_7_84# GND 0.69fF
+C5 VDD B 0.09fF
+C6 VDD A 0.09fF
+C7 a_7_84# VDD 1.43fF
+C8 Y GND 0.47fF
+C9 a_7_84# Y 0.06fF
+C10 Y VDD 0.64fF
+C11 B A 0.11fF
+C12 Y 0 0.00fF
+C13 VDD 0 0.02fF
+.ends

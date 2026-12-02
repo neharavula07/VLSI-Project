@@ -1,0 +1,642 @@
+
+.include TSMC_180nm.txt
+
+.param L=0.18u
+
+.param WN_XI=1.8u  WP_XI=3.6u  WN_XS=4.5u  WP_XS=9u
+
+.param WN_GN=4.5u  WP_GN=4.5u  WN_GI=2.25u WP_GI=4.5u
+
+.param Wpre=4.5u Weval=4.5u Wfooter=4.5u WFOOT_H=6u
+.param Wkeeper=0.27u Lkeeper=0.36u
+.param Wn_inv=2.25u Wp_inv=4.5u
+
+.param WN_PRE=0.9u WP_PRE=1.8u
+
+.param WP_LD=1.8u WN_LD=0.9u
+
+.subckt TSPC D CLK Q VP
+MP1 A D VP VP CMOSP W={3.6u} L={L} AS={2.5*L*3.6u} AD={2.5*L*3.6u} PS={5*L+2*3.6u} PD={5*L+2*3.6u}
+MP2 X CLK A VP CMOSP W={3.6u} L={L} AS={2.5*L*3.6u} AD={2.5*L*3.6u} PS={5*L+2*3.6u} PD={5*L+2*3.6u}
+MN1 X D 0 0 CMOSN W={1.8u} L={L} AS={2.5*L*1.8u} AD={2.5*L*1.8u} PS={5*L+2*1.8u} PD={5*L+2*1.8u}
+MP3 Y CLK VP VP CMOSP W={1.8u} L={L} AS={2.5*L*1.8u} AD={2.5*L*1.8u} PS={5*L+2*1.8u} PD={5*L+2*1.8u}
+MN2 Y X B 0 CMOSN W={3.6u} L={L} AS={2.5*L*3.6u} AD={2.5*L*3.6u} PS={5*L+2*3.6u} PD={5*L+2*3.6u}
+MN3 B CLK 0 0 CMOSN W={3.6u} L={L} AS={2.5*L*3.6u} AD={2.5*L*3.6u} PS={5*L+2*3.6u} PD={5*L+2*3.6u}
+MP4 QB Y VP VP CMOSP W={3.6u} L={L} AS={2.5*L*3.6u} AD={2.5*L*3.6u} PS={5*L+2*3.6u} PD={5*L+2*3.6u}
+MN4 QB CLK C 0 CMOSN W={3.6u} L={L} AS={2.5*L*3.6u} AD={2.5*L*3.6u} PS={5*L+2*3.6u} PD={5*L+2*3.6u}
+MN5 C Y 0 0 CMOSN W={3.6u} L={L} AS={2.5*L*3.6u} AD={2.5*L*3.6u} PS={5*L+2*3.6u} PD={5*L+2*3.6u}
+MP5 Q QB VP VP CMOSP W={7.2u} L={L} AS={2.5*L*7.2u} AD={2.5*L*7.2u} PS={5*L+2*7.2u} PD={5*L+2*7.2u}
+MN6 Q QB 0 0 CMOSN W={3.6u} L={L} AS={2.5*L*3.6u} AD={2.5*L*3.6u} PS={5*L+2*3.6u} PD={5*L+2*3.6u}
+.ends TSPC
+
+.subckt XOR2 A B Y VP
+MP1 Ab A VP VP CMOSP W={WP_XI} L={L} AS={2.5*L*WP_XI} AD={2.5*L*WP_XI} PS={5*L+2*WP_XI} PD={5*L+2*WP_XI}
+MN1 Ab A 0 0 CMOSN W={WN_XI} L={L} AS={2.5*L*WN_XI} AD={2.5*L*WN_XI} PS={5*L+2*WN_XI} PD={5*L+2*WN_XI}
+MP2 Bb B VP VP CMOSP W={WP_XI} L={L} AS={2.5*L*WP_XI} AD={2.5*L*WP_XI} PS={5*L+2*WP_XI} PD={5*L+2*WP_XI}
+MN2 Bb B 0 0 CMOSN W={WN_XI} L={L} AS={2.5*L*WN_XI} AD={2.5*L*WN_XI} PS={5*L+2*WN_XI} PD={5*L+2*WN_XI}
+MP3 Y Ab Np1 VP CMOSP W={WP_XS} L={L} AS={2.5*L*WP_XS} AD={2.5*L*WP_XS} PS={5*L+2*WP_XS} PD={5*L+2*WP_XS}
+MP4 Np1 B VP VP CMOSP W={WP_XS} L={L} AS={2.5*L*WP_XS} AD={2.5*L*WP_XS} PS={5*L+2*WP_XS} PD={5*L+2*WP_XS}
+MP5 Y A Np2 VP CMOSP W={WP_XS} L={L} AS={2.5*L*WP_XS} AD={2.5*L*WP_XS} PS={5*L+2*WP_XS} PD={5*L+2*WP_XS}
+MP6 Np2 Bb VP VP CMOSP W={WP_XS} L={L} AS={2.5*L*WP_XS} AD={2.5*L*WP_XS} PS={5*L+2*WP_XS} PD={5*L+2*WP_XS}
+MN3 Y A Nn1 0 CMOSN W={WN_XS} L={L} AS={2.5*L*WN_XS} AD={2.5*L*WN_XS} PS={5*L+2*WN_XS} PD={5*L+2*WN_XS}
+MN4 Nn1 B 0 0 CMOSN W={WN_XS} L={L} AS={2.5*L*WN_XS} AD={2.5*L*WN_XS} PS={5*L+2*WN_XS} PD={5*L+2*WN_XS}
+MN5 Y Ab Nn2 0 CMOSN W={WN_XS} L={L} AS={2.5*L*WN_XS} AD={2.5*L*WN_XS} PS={5*L+2*WN_XS} PD={5*L+2*WN_XS}
+MN6 Nn2 Bb 0 0 CMOSN W={WN_XS} L={L} AS={2.5*L*WN_XS} AD={2.5*L*WN_XS} PS={5*L+2*WN_XS} PD={5*L+2*WN_XS}
+.ends XOR2
+
+.subckt AND2G A B Y VP
+MP1 Nn A VP VP CMOSP W={WP_GN} L={L} AS={2.5*L*WP_GN} AD={2.5*L*WP_GN} PS={5*L+2*WP_GN} PD={5*L+2*WP_GN}
+MP2 Nn B VP VP CMOSP W={WP_GN} L={L} AS={2.5*L*WP_GN} AD={2.5*L*WP_GN} PS={5*L+2*WP_GN} PD={5*L+2*WP_GN}
+MN1 Nn A Nm 0 CMOSN W={WN_GN} L={L} AS={2.5*L*WN_GN} AD={2.5*L*WN_GN} PS={5*L+2*WN_GN} PD={5*L+2*WN_GN}
+MN2 Nm B 0 0 CMOSN W={WN_GN} L={L} AS={2.5*L*WN_GN} AD={2.5*L*WN_GN} PS={5*L+2*WN_GN} PD={5*L+2*WN_GN}
+MP3 Y Nn VP VP CMOSP W={WP_GI} L={L} AS={2.5*L*WP_GI} AD={2.5*L*WP_GI} PS={5*L+2*WP_GI} PD={5*L+2*WP_GI}
+MN3 Y Nn 0 0 CMOSN W={WN_GI} L={L} AS={2.5*L*WN_GI} AD={2.5*L*WN_GI} PS={5*L+2*WN_GI} PD={5*L+2*WN_GI}
+.ends AND2G
+
+.subckt INVW A Y VP wn=1u wp=2u
+MP Y A VP VP CMOSP W={wp} L={L} AS={2.5*L*wp} AD={2.5*L*wp} PS={5*L+2*wp} PD={5*L+2*wp}
+MN Y A 0 0 CMOSN W={wn} L={L} AS={2.5*L*wn} AD={2.5*L*wn} PS={5*L+2*wn} PD={5*L+2*wn}
+.ends INVW
+
+.subckt INVP A Y VP
+MP Y A VP VP CMOSP W={WP_PRE} L={L} AS={2.5*L*WP_PRE} AD={2.5*L*WP_PRE} PS={5*L+2*WP_PRE} PD={5*L+2*WP_PRE}
+MN Y A 0 0 CMOSN W={WN_PRE} L={L} AS={2.5*L*WN_PRE} AD={2.5*L*WN_PRE} PS={5*L+2*WN_PRE} PD={5*L+2*WN_PRE}
+.ends INVP
+.subckt NAND2P A B Y VP
+MP1 Y A VP VP CMOSP W={WP_PRE} L={L} AS={2.5*L*WP_PRE} AD={2.5*L*WP_PRE} PS={5*L+2*WP_PRE} PD={5*L+2*WP_PRE}
+MP2 Y B VP VP CMOSP W={WP_PRE} L={L} AS={2.5*L*WP_PRE} AD={2.5*L*WP_PRE} PS={5*L+2*WP_PRE} PD={5*L+2*WP_PRE}
+MN1 Y A NX 0 CMOSN W={WN_PRE} L={L} AS={2.5*L*WN_PRE} AD={2.5*L*WN_PRE} PS={5*L+2*WN_PRE} PD={5*L+2*WN_PRE}
+MN2 NX B 0 0 CMOSN W={WN_PRE} L={L} AS={2.5*L*WN_PRE} AD={2.5*L*WN_PRE} PS={5*L+2*WN_PRE} PD={5*L+2*WN_PRE}
+.ends NAND2P
+.subckt NOR2P A B Y VP
+MP1 NX A VP VP CMOSP W={WP_PRE} L={L} AS={2.5*L*WP_PRE} AD={2.5*L*WP_PRE} PS={5*L+2*WP_PRE} PD={5*L+2*WP_PRE}
+MP2 Y B NX VP CMOSP W={WP_PRE} L={L} AS={2.5*L*WP_PRE} AD={2.5*L*WP_PRE} PS={5*L+2*WP_PRE} PD={5*L+2*WP_PRE}
+MN1 Y A 0 0 CMOSN W={WN_PRE} L={L} AS={2.5*L*WN_PRE} AD={2.5*L*WN_PRE} PS={5*L+2*WN_PRE} PD={5*L+2*WN_PRE}
+MN2 Y B 0 0 CMOSN W={WN_PRE} L={L} AS={2.5*L*WN_PRE} AD={2.5*L*WN_PRE} PS={5*L+2*WN_PRE} PD={5*L+2*WN_PRE}
+.ends NOR2P
+.subckt AND2P A B Y VP
+XN A B NX VP NAND2P
+XI NX Y VP INVP
+.ends AND2P
+.subckt OR2P A B Y VP
+XN A B NX VP NOR2P
+XI NX Y VP INVP
+.ends OR2P
+
+.subckt DOMC G P C0 CK C VP
+MPRE D CK VP VP CMOSP W={Wpre} L={L} AS={2.5*L*Wpre} AD={2.5*L*Wpre} PS={5*L+2*Wpre} PD={5*L+2*Wpre}
+MG D G N 0 CMOSN W={Weval} L={L} AS={2.5*L*Weval} AD={2.5*L*Weval} PS={5*L+2*Weval} PD={5*L+2*Weval}
+MP D P X 0 CMOSN W={Weval} L={L} AS={2.5*L*Weval} AD={2.5*L*Weval} PS={5*L+2*Weval} PD={5*L+2*Weval}
+MC X C0 N 0 CMOSN W={Weval} L={L} AS={2.5*L*Weval} AD={2.5*L*Weval} PS={5*L+2*Weval} PD={5*L+2*Weval}
+MF N CK 0 0 CMOSN W={WFOOT_H} L={L} AS={2.5*L*WFOOT_H} AD={2.5*L*WFOOT_H} PS={5*L+2*WFOOT_H} PD={5*L+2*WFOOT_H}
+MPO C D VP VP CMOSP W={Wp_inv} L={L} AS={2.5*L*Wp_inv} AD={2.5*L*Wp_inv} PS={5*L+2*Wp_inv} PD={5*L+2*Wp_inv}
+MNO C D 0 0 CMOSN W={Wn_inv} L={L} AS={2.5*L*Wn_inv} AD={2.5*L*Wn_inv} PS={5*L+2*Wn_inv} PD={5*L+2*Wn_inv}
+MPK D C VP VP CMOSP W={Wkeeper} L={Lkeeper} AS={2.5*L*Wkeeper} AD={2.5*L*Wkeeper} PS={5*L+2*Wkeeper} PD={5*L+2*Wkeeper}
+.ends DOMC
+
+.subckt CLA4 a0 a1 a2 a3 b0 b1 b2 b3 cin clk ckd qs0 qs1 qs2 qs3 qc4 vdd
+XFA0 a0 clk aq0 vdd TSPC
+XFA1 a1 clk aq1 vdd TSPC
+XFA2 a2 clk aq2 vdd TSPC
+XFA3 a3 clk aq3 vdd TSPC
+XFB0 b0 clk bq0 vdd TSPC
+XFB1 b1 clk bq1 vdd TSPC
+XFB2 b2 clk bq2 vdd TSPC
+XFB3 b3 clk bq3 vdd TSPC
+XFC  cin clk C0 vdd TSPC
+
+XP0 aq0 bq0 P0 vdd XOR2
+XG0 aq0 bq0 G0 vdd AND2G
+XP1 aq1 bq1 P1 vdd XOR2
+XG1 aq1 bq1 G1 vdd AND2G
+XP2 aq2 bq2 P2 vdd XOR2
+XG2 aq2 bq2 G2 vdd AND2G
+XP3 aq3 bq3 P3 vdd XOR2
+XG3 aq3 bq3 G3 vdd AND2G
+X_P2G  P1 P0 P2G vdd AND2P
+X_G2T  P1 G0 G2T vdd AND2P
+X_G2G  G1 G2T G2G vdd OR2P
+X_P21  P2 P1 P21 vdd AND2P
+X_P3G  P21 P0 P3G vdd AND2P
+X_G3T1 P2 G1 G3T1 vdd AND2P
+X_G3T2 P21 G0 G3T2 vdd AND2P
+X_G3S1 G2 G3T1 G3S1 vdd OR2P
+X_G3G  G3S1 G3T2 G3G vdd OR2P
+X_P32  P3 P2 P32 vdd AND2P
+X_P321 P32 P1 P321 vdd AND2P
+X_P4G  P321 P0 P4G vdd AND2P
+X_G4T1 P3 G2 G4T1 vdd AND2P
+X_G4T2 P32 G1 G4T2 vdd AND2P
+X_G4T3 P321 G0 G4T3 vdd AND2P
+X_G4S1 G3 G4T1 G4S1 vdd OR2P
+X_G4S2 G4S1 G4T2 G4S2 vdd OR2P
+X_G4G  G4S2 G4T3 G4G vdd OR2P
+XD1 G0  P0  C0 ckd C1 vdd DOMC
+XD2 G2G P2G C0 ckd C2 vdd DOMC
+XD3 G3G P3G C0 ckd C3 vdd DOMC
+XD4 G4G P4G C0 ckd C4 vdd DOMC
+XS0 P0 C0 S0 vdd XOR2
+XS1 P1 C1 S1 vdd XOR2
+XS2 P2 C2 S2 vdd XOR2
+XS3 P3 C3 S3 vdd XOR2
+XL0 S0 nl0 vdd INVW wn={WN_LD} wp={WP_LD}
+XL1 S1 nl1 vdd INVW wn={WN_LD} wp={WP_LD}
+XL2 S2 nl2 vdd INVW wn={WN_LD} wp={WP_LD}
+XL3 S3 nl3 vdd INVW wn={WN_LD} wp={WP_LD}
+XFS0 S0 clk qs0 vdd TSPC
+XFS1 S1 clk qs1 vdd TSPC
+XFS2 S2 clk qs2 vdd TSPC
+XFS3 S3 clk qs3 vdd TSPC
+XFC4 C4 clk qc4 vdd TSPC
+.ends CLA4
+
+.temp 27
+.options noinit
+
+.param VDD_VAL=1.8
+.param T=4n
+.param DELTA=1.2n
+.param TOFF=60p
+.param WN_CB1=3.6u WP_CB1=7.2u WN_CB2=18u WP_CB2=36u
+.param WN_DB1=1.8u WP_DB1=3.6u WN_DB2=9u  WP_DB2=18u
+
+VDD vdd 0 DC {VDD_VAL}
+
+VCK  clkin 0 PULSE(0 1.8 {T-25p} 50p 50p {T/2-50p} {T})
+VCKD ckdin 0 PULSE(1.8 0 {T-25p+TOFF} 50p 50p {DELTA-TOFF-50p} {T})
+XCB1 clkin clkm vdd INVW wn={WN_CB1} wp={WP_CB1}
+XCB2 clkm  clk  vdd INVW wn={WN_CB2} wp={WP_CB2}
+XDB1 ckdin ckdm vdd INVW wn={WN_DB1} wp={WP_DB1}
+XDB2 ckdm  ckd  vdd INVW wn={WN_DB2} wp={WP_DB2}
+
+VA0 a0 0 PWL(0 0.0 {(1+0.5)*T-25p} 0.0 {(1+0.5)*T+25p} 1.8 {(9+0.5)*T-25p} 1.8 {(9+0.5)*T+25p} 0.0 {(11+0.5)*T-25p} 0.0 {(11+0.5)*T+25p} 1.8 {(12+0.5)*T-25p} 1.8 {(12+0.5)*T+25p} 0.0)
+VB0 b0 0 PWL(0 0.0 {(4+0.5)*T-25p} 0.0 {(4+0.5)*T+25p} 1.8 {(5+0.5)*T-25p} 1.8 {(5+0.5)*T+25p} 0.0 {(7+0.5)*T-25p} 0.0 {(7+0.5)*T+25p} 1.8 {(8+0.5)*T-25p} 1.8 {(8+0.5)*T+25p} 0.0 {(11+0.5)*T-25p} 0.0 {(11+0.5)*T+25p} 1.8)
+VA1 a1 0 PWL(0 0.0 {(1+0.5)*T-25p} 0.0 {(1+0.5)*T+25p} 1.8 {(5+0.5)*T-25p} 1.8 {(5+0.5)*T+25p} 0.0 {(8+0.5)*T-25p} 0.0 {(8+0.5)*T+25p} 1.8 {(9+0.5)*T-25p} 1.8 {(9+0.5)*T+25p} 0.0 {(11+0.5)*T-25p} 0.0 {(11+0.5)*T+25p} 1.8)
+VB1 b1 0 PWL(0 0.0 {(4+0.5)*T-25p} 0.0 {(4+0.5)*T+25p} 1.8 {(9+0.5)*T-25p} 1.8 {(9+0.5)*T+25p} 0.0 {(12+0.5)*T-25p} 0.0 {(12+0.5)*T+25p} 1.8 {(13+0.5)*T-25p} 1.8 {(13+0.5)*T+25p} 0.0)
+VA2 a2 0 PWL(0 0.0 {(1+0.5)*T-25p} 0.0 {(1+0.5)*T+25p} 1.8 {(7+0.5)*T-25p} 1.8 {(7+0.5)*T+25p} 0.0 {(11+0.5)*T-25p} 0.0 {(11+0.5)*T+25p} 1.8 {(13+0.5)*T-25p} 1.8 {(13+0.5)*T+25p} 0.0)
+VB2 b2 0 PWL(0 0.0 {(4+0.5)*T-25p} 0.0 {(4+0.5)*T+25p} 1.8 {(5+0.5)*T-25p} 1.8 {(5+0.5)*T+25p} 0.0 {(7+0.5)*T-25p} 0.0 {(7+0.5)*T+25p} 1.8 {(9+0.5)*T-25p} 1.8 {(9+0.5)*T+25p} 0.0 {(13+0.5)*T-25p} 0.0 {(13+0.5)*T+25p} 1.8)
+VA3 a3 0 PWL(0 0.0 {(1+0.5)*T-25p} 0.0 {(1+0.5)*T+25p} 1.8 {(5+0.5)*T-25p} 1.8 {(5+0.5)*T+25p} 0.0 {(7+0.5)*T-25p} 0.0 {(7+0.5)*T+25p} 1.8 {(8+0.5)*T-25p} 1.8 {(8+0.5)*T+25p} 0.0 {(9+0.5)*T-25p} 0.0 {(9+0.5)*T+25p} 1.8 {(10+0.5)*T-25p} 1.8 {(10+0.5)*T+25p} 0.0 {(11+0.5)*T-25p} 0.0 {(11+0.5)*T+25p} 1.8 {(12+0.5)*T-25p} 1.8 {(12+0.5)*T+25p} 0.0 {(13+0.5)*T-25p} 0.0 {(13+0.5)*T+25p} 1.8)
+VB3 b3 0 PWL(0 0.0 {(4+0.5)*T-25p} 0.0 {(4+0.5)*T+25p} 1.8 {(7+0.5)*T-25p} 1.8 {(7+0.5)*T+25p} 0.0 {(9+0.5)*T-25p} 0.0 {(9+0.5)*T+25p} 1.8 {(10+0.5)*T-25p} 1.8 {(10+0.5)*T+25p} 0.0)
+VCIN cin 0 PWL(0 0.0 {(2+0.5)*T-25p} 0.0 {(2+0.5)*T+25p} 1.8 {(3+0.5)*T-25p} 1.8 {(3+0.5)*T+25p} 0.0 {(4+0.5)*T-25p} 0.0 {(4+0.5)*T+25p} 1.8 {(5+0.5)*T-25p} 1.8 {(5+0.5)*T+25p} 0.0 {(6+0.5)*T-25p} 0.0 {(6+0.5)*T+25p} 1.8 {(7+0.5)*T-25p} 1.8 {(7+0.5)*T+25p} 0.0 {(8+0.5)*T-25p} 0.0 {(8+0.5)*T+25p} 1.8 {(9+0.5)*T-25p} 1.8 {(9+0.5)*T+25p} 0.0 {(10+0.5)*T-25p} 0.0 {(10+0.5)*T+25p} 1.8 {(11+0.5)*T-25p} 1.8 {(11+0.5)*T+25p} 0.0 {(13+0.5)*T-25p} 0.0 {(13+0.5)*T+25p} 1.8)
+
+XDUT a0 a1 a2 a3 b0 b1 b2 b3 cin clk ckd qs0 qs1 qs2 qs3 qc4 vdd CLA4
+
+.tran 5p {(14+3)*T}
+
+.control
+set hcopypscolor = 1
+set color0 = white
+set color1 = black
+let tsu_ff = 100e-12
+let th_ff  = 40e-12
+let guard  = 50e-12
+
+alterparam T = 4e-9
+alterparam DELTA = 1.2e-9
+reset
+run
+let Tn = 4e-9
+let word = 16*(v(qc4) gt 0.9) + 8*(v(qs3) gt 0.9) + 4*(v(qs2) gt 0.9) + 2*(v(qs1) gt 0.9) + (v(qs0) gt 0.9)
+let nerr = 0
+echo
+echo "########## HYBRID (STATIC PREFIX + 2-STACK DOMINO) ##########"
+echo "========== 1) FUNCTIONAL CHECK  (T = 4 ns, DELTA = 1.2 ns) =========="
+let tt = (0+2.85)*Tn
+meas tran w0 FIND word AT=$&tt
+if abs(w0 - 0) < 0.5
+  echo "vec  0: 0000 + 0000 + 0 =  0   got $&w0   OK"
+else
+  echo "vec  0: 0000 + 0000 + 0 =  0   got $&w0   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (1+2.85)*Tn
+meas tran w1 FIND word AT=$&tt
+if abs(w1 - 15) < 0.5
+  echo "vec  1: 1111 + 0000 + 0 = 15   got $&w1   OK"
+else
+  echo "vec  1: 1111 + 0000 + 0 = 15   got $&w1   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (2+2.85)*Tn
+meas tran w2 FIND word AT=$&tt
+if abs(w2 - 16) < 0.5
+  echo "vec  2: 1111 + 0000 + 1 = 16   got $&w2   OK"
+else
+  echo "vec  2: 1111 + 0000 + 1 = 16   got $&w2   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (3+2.85)*Tn
+meas tran w3 FIND word AT=$&tt
+if abs(w3 - 15) < 0.5
+  echo "vec  3: 1111 + 0000 + 0 = 15   got $&w3   OK"
+else
+  echo "vec  3: 1111 + 0000 + 0 = 15   got $&w3   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (4+2.85)*Tn
+meas tran w4 FIND word AT=$&tt
+if abs(w4 - 31) < 0.5
+  echo "vec  4: 1111 + 1111 + 1 = 31   got $&w4   OK"
+else
+  echo "vec  4: 1111 + 1111 + 1 = 31   got $&w4   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (5+2.85)*Tn
+meas tran w5 FIND word AT=$&tt
+if abs(w5 - 15) < 0.5
+  echo "vec  5: 0101 + 1010 + 0 = 15   got $&w5   OK"
+else
+  echo "vec  5: 0101 + 1010 + 0 = 15   got $&w5   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (6+2.85)*Tn
+meas tran w6 FIND word AT=$&tt
+if abs(w6 - 16) < 0.5
+  echo "vec  6: 0101 + 1010 + 1 = 16   got $&w6   OK"
+else
+  echo "vec  6: 0101 + 1010 + 1 = 16   got $&w6   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (7+2.85)*Tn
+meas tran w7 FIND word AT=$&tt
+if abs(w7 - 16) < 0.5
+  echo "vec  7: 1001 + 0111 + 0 = 16   got $&w7   OK"
+else
+  echo "vec  7: 1001 + 0111 + 0 = 16   got $&w7   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (8+2.85)*Tn
+meas tran w8 FIND word AT=$&tt
+if abs(w8 - 10) < 0.5
+  echo "vec  8: 0011 + 0110 + 1 = 10   got $&w8   OK"
+else
+  echo "vec  8: 0011 + 0110 + 1 = 10   got $&w8   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (9+2.85)*Tn
+meas tran w9 FIND word AT=$&tt
+if abs(w9 - 16) < 0.5
+  echo "vec  9: 1000 + 1000 + 0 = 16   got $&w9   OK"
+else
+  echo "vec  9: 1000 + 1000 + 0 = 16   got $&w9   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (10+2.85)*Tn
+meas tran w10 FIND word AT=$&tt
+if abs(w10 - 1) < 0.5
+  echo "vec 10: 0000 + 0000 + 1 =  1   got $&w10   OK"
+else
+  echo "vec 10: 0000 + 0000 + 1 =  1   got $&w10   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (11+2.85)*Tn
+meas tran w11 FIND word AT=$&tt
+if abs(w11 - 16) < 0.5
+  echo "vec 11: 1111 + 0001 + 0 = 16   got $&w11   OK"
+else
+  echo "vec 11: 1111 + 0001 + 0 = 16   got $&w11   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (12+2.85)*Tn
+meas tran w12 FIND word AT=$&tt
+if abs(w12 - 9) < 0.5
+  echo "vec 12: 0110 + 0011 + 0 =  9   got $&w12   OK"
+else
+  echo "vec 12: 0110 + 0011 + 0 =  9   got $&w12   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (13+2.85)*Tn
+meas tran w13 FIND word AT=$&tt
+if abs(w13 - 16) < 0.5
+  echo "vec 13: 1010 + 0101 + 1 = 16   got $&w13   OK"
+else
+  echo "vec 13: 1010 + 0101 + 1 = 16   got $&w13   *** ERROR ***"
+  let nerr = nerr + 1
+end
+echo "functional errors = $&nerr  (of 14 vectors)"
+
+set curplottitle = "Neha-Ravula-2025102085-Q1-part6-hybrid-inputs"
+plot v(clk) v(a0)+2 v(a1)+4 v(a2)+6 v(a3)+8 v(b0)+10 v(b1)+12 v(b2)+14 v(b3)+16 v(cin)+18
+set curplottitle = "Neha-Ravula-2025102085-Q1-part6-hybrid-registered-outputs"
+plot v(clk) v(qs0)+2 v(qs1)+4 v(qs2)+6 v(qs3)+8 v(qc4)+10
+set curplottitle = "Neha-Ravula-2025102085-Q1-part6-hybrid-clocks-and-carries"
+plot v(clk) v(ckd)+2 v(xdut.c0)+4 v(xdut.c1)+6 v(xdut.c2)+8 v(xdut.c3)+10 v(xdut.c4)+12
+set curplottitle = "Neha-Ravula-2025102085-Q1-part6-hybrid-sums"
+plot v(clk) v(ckd)+2 v(xdut.s0)+4 v(xdut.s1)+6 v(xdut.s2)+8 v(xdut.s3)+10
+
+echo
+echo "========== 2) DOMINO-INPUT SETTLE TIME / DELTA =========="
+let tx = 2.8*Tn
+meas tran tcq_c0 TRIG v(clk) VAL=0.9 TD=$&tx RISE=1 TARG v(xdut.c0) VAL=0.9 TD=$&tx RISE=1
+let tx = 3.8*Tn
+meas tran tcq_c0f TRIG v(clk) VAL=0.9 TD=$&tx RISE=1 TARG v(xdut.c0) VAL=0.9 TD=$&tx FALL=1
+let tx = (5-0.2)*Tn
+meas tran tf_p2g TRIG v(clk) VAL=0.9 TD=$&tx RISE=1 TARG v(xdut.p2g) VAL=0.18 TD=$&tx FALL=1
+let tx = (5-0.2)*Tn
+meas tran tf_p3g TRIG v(clk) VAL=0.9 TD=$&tx RISE=1 TARG v(xdut.p3g) VAL=0.18 TD=$&tx FALL=1
+let tx = (5-0.2)*Tn
+meas tran tf_p4g TRIG v(clk) VAL=0.9 TD=$&tx RISE=1 TARG v(xdut.p4g) VAL=0.18 TD=$&tx FALL=1
+let tx = (6-0.2)*Tn
+meas tran tf_g2g TRIG v(clk) VAL=0.9 TD=$&tx RISE=1 TARG v(xdut.g2g) VAL=0.18 TD=$&tx FALL=1
+let tx = (6-0.2)*Tn
+meas tran tf_g3g TRIG v(clk) VAL=0.9 TD=$&tx RISE=1 TARG v(xdut.g3g) VAL=0.18 TD=$&tx FALL=1
+let tx = (6-0.2)*Tn
+meas tran tf_g4g TRIG v(clk) VAL=0.9 TD=$&tx RISE=1 TARG v(xdut.g4g) VAL=0.18 TD=$&tx FALL=1
+let tx = (5-0.2)*Tn
+meas tran tf_p0 TRIG v(clk) VAL=0.9 TD=$&tx RISE=1 TARG v(xdut.p0) VAL=0.18 TD=$&tx FALL=1
+let tx = (6-0.2)*Tn
+meas tran tf_g0 TRIG v(clk) VAL=0.9 TD=$&tx RISE=1 TARG v(xdut.g0) VAL=0.18 TD=$&tx FALL=1
+let tx = (8-0.2)*Tn
+meas tran tf_p4gb TRIG v(clk) VAL=0.9 TD=$&tx RISE=1 TARG v(xdut.p4g) VAL=0.18 TD=$&tx FALL=1
+let tx = (11-0.2)*Tn
+meas tran tf_g4gb TRIG v(clk) VAL=0.9 TD=$&tx RISE=1 TARG v(xdut.g4g) VAL=0.18 TD=$&tx FALL=1
+let tx = (14-0.2)*Tn
+meas tran tf_g2gb TRIG v(clk) VAL=0.9 TD=$&tx RISE=1 TARG v(xdut.g2g) VAL=0.18 TD=$&tx FALL=1
+let tx = (10-0.2)*Tn
+meas tran tf_p0b TRIG v(clk) VAL=0.9 TD=$&tx RISE=1 TARG v(xdut.p0) VAL=0.18 TD=$&tx FALL=1
+let t_settle = max(max(max(max(max(max(max(max(max(max(max(tf_p2g,tf_p3g),tf_p4g),tf_g2g),tf_g3g),tf_g4g),tf_p0),tf_g0),tf_p4gb),tf_g4gb),tf_g2gb),tf_p0b)
+let tx = 4.8*Tn
+meas tran t_ckd_rel TRIG v(clk) VAL=0.9 TD=$&tx RISE=1 TARG v(ckd) VAL=0.9 TD=$&tx RISE=1
+let skew = t_ckd_rel - 1.2e-9
+let dnew = t_settle + guard - skew
+let dnew = 10e-12*ceil(dnew/10e-12)
+print tcq_c0 tcq_c0f tf_p2g tf_p3g tf_p4g tf_g2g tf_g3g tf_g4g tf_p0 tf_g0 tf_p4gb tf_g4gb tf_g2gb tf_p0b
+print t_settle skew dnew
+set dval = "$&dnew"
+echo "DELTA chosen = $dval s   (slowest falling domino input + 50 ps guard)"
+
+echo
+echo "========== 3) fmax SWEEP (DELTA = $dval) =========="
+alterparam DELTA = $dval
+set tpass = 2e-9
+foreach tp 2e-9 1.8e-9 1.6e-9 1.5e-9 1.4e-9 1.3e-9 1.2e-9 1.15e-9 1.1e-9 1.05e-9 1e-9 0.975e-9 0.95e-9 0.925e-9 0.9e-9 0.875e-9 0.85e-9 0.825e-9 0.8e-9 0.775e-9 0.75e-9 0.725e-9 0.7e-9 0.675e-9 0.65e-9 0.625e-9 0.6e-9 0.575e-9 0.55e-9 0.525e-9 0.5e-9 0.475e-9 0.45e-9
+  alterparam T = $tp
+  reset
+  run
+  let Tn = $tp
+  let word = 16*(v(qc4) gt 0.9) + 8*(v(qs3) gt 0.9) + 4*(v(qs2) gt 0.9) + 2*(v(qs1) gt 0.9) + (v(qs0) gt 0.9)
+  let bad = 0
+let tt = (0+2.85)*Tn
+meas tran w0 FIND word AT=$&tt
+if abs(w0 - 0) > 0.5
+  let bad = bad + 1
+end
+let tt = (1+2.85)*Tn
+meas tran w1 FIND word AT=$&tt
+if abs(w1 - 15) > 0.5
+  let bad = bad + 1
+end
+let tt = (2+2.85)*Tn
+meas tran w2 FIND word AT=$&tt
+if abs(w2 - 16) > 0.5
+  let bad = bad + 1
+end
+let tt = (3+2.85)*Tn
+meas tran w3 FIND word AT=$&tt
+if abs(w3 - 15) > 0.5
+  let bad = bad + 1
+end
+let tt = (4+2.85)*Tn
+meas tran w4 FIND word AT=$&tt
+if abs(w4 - 31) > 0.5
+  let bad = bad + 1
+end
+let tt = (5+2.85)*Tn
+meas tran w5 FIND word AT=$&tt
+if abs(w5 - 15) > 0.5
+  let bad = bad + 1
+end
+let tt = (6+2.85)*Tn
+meas tran w6 FIND word AT=$&tt
+if abs(w6 - 16) > 0.5
+  let bad = bad + 1
+end
+let tt = (7+2.85)*Tn
+meas tran w7 FIND word AT=$&tt
+if abs(w7 - 16) > 0.5
+  let bad = bad + 1
+end
+let tt = (8+2.85)*Tn
+meas tran w8 FIND word AT=$&tt
+if abs(w8 - 10) > 0.5
+  let bad = bad + 1
+end
+let tt = (9+2.85)*Tn
+meas tran w9 FIND word AT=$&tt
+if abs(w9 - 16) > 0.5
+  let bad = bad + 1
+end
+let tt = (10+2.85)*Tn
+meas tran w10 FIND word AT=$&tt
+if abs(w10 - 1) > 0.5
+  let bad = bad + 1
+end
+let tt = (11+2.85)*Tn
+meas tran w11 FIND word AT=$&tt
+if abs(w11 - 16) > 0.5
+  let bad = bad + 1
+end
+let tt = (12+2.85)*Tn
+meas tran w12 FIND word AT=$&tt
+if abs(w12 - 9) > 0.5
+  let bad = bad + 1
+end
+let tt = (13+2.85)*Tn
+meas tran w13 FIND word AT=$&tt
+if abs(w13 - 16) > 0.5
+  let bad = bad + 1
+end
+  let fclk = 1/Tn
+  if bad = 0
+    echo "T = $tp  (f = $&fclk Hz) : PASS"
+    set tpass = $tp
+  else
+    echo "T = $tp  (f = $&fclk Hz) : FAIL  ($&bad wrong vectors)"
+    break
+  end
+end
+
+alterparam T = $tpass
+reset
+run
+let Tn = $tpass
+let word = 16*(v(qc4) gt 0.9) + 8*(v(qs3) gt 0.9) + 4*(v(qs2) gt 0.9) + 2*(v(qs1) gt 0.9) + (v(qs0) gt 0.9)
+let nerr = 0
+echo
+echo "========== 4) AT fmax : T = $tpass s, DELTA = $dval s =========="
+let tt = (0+2.85)*Tn
+meas tran w0 FIND word AT=$&tt
+if abs(w0 - 0) < 0.5
+  echo "vec  0: 0000 + 0000 + 0 =  0   got $&w0   OK"
+else
+  echo "vec  0: 0000 + 0000 + 0 =  0   got $&w0   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (1+2.85)*Tn
+meas tran w1 FIND word AT=$&tt
+if abs(w1 - 15) < 0.5
+  echo "vec  1: 1111 + 0000 + 0 = 15   got $&w1   OK"
+else
+  echo "vec  1: 1111 + 0000 + 0 = 15   got $&w1   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (2+2.85)*Tn
+meas tran w2 FIND word AT=$&tt
+if abs(w2 - 16) < 0.5
+  echo "vec  2: 1111 + 0000 + 1 = 16   got $&w2   OK"
+else
+  echo "vec  2: 1111 + 0000 + 1 = 16   got $&w2   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (3+2.85)*Tn
+meas tran w3 FIND word AT=$&tt
+if abs(w3 - 15) < 0.5
+  echo "vec  3: 1111 + 0000 + 0 = 15   got $&w3   OK"
+else
+  echo "vec  3: 1111 + 0000 + 0 = 15   got $&w3   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (4+2.85)*Tn
+meas tran w4 FIND word AT=$&tt
+if abs(w4 - 31) < 0.5
+  echo "vec  4: 1111 + 1111 + 1 = 31   got $&w4   OK"
+else
+  echo "vec  4: 1111 + 1111 + 1 = 31   got $&w4   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (5+2.85)*Tn
+meas tran w5 FIND word AT=$&tt
+if abs(w5 - 15) < 0.5
+  echo "vec  5: 0101 + 1010 + 0 = 15   got $&w5   OK"
+else
+  echo "vec  5: 0101 + 1010 + 0 = 15   got $&w5   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (6+2.85)*Tn
+meas tran w6 FIND word AT=$&tt
+if abs(w6 - 16) < 0.5
+  echo "vec  6: 0101 + 1010 + 1 = 16   got $&w6   OK"
+else
+  echo "vec  6: 0101 + 1010 + 1 = 16   got $&w6   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (7+2.85)*Tn
+meas tran w7 FIND word AT=$&tt
+if abs(w7 - 16) < 0.5
+  echo "vec  7: 1001 + 0111 + 0 = 16   got $&w7   OK"
+else
+  echo "vec  7: 1001 + 0111 + 0 = 16   got $&w7   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (8+2.85)*Tn
+meas tran w8 FIND word AT=$&tt
+if abs(w8 - 10) < 0.5
+  echo "vec  8: 0011 + 0110 + 1 = 10   got $&w8   OK"
+else
+  echo "vec  8: 0011 + 0110 + 1 = 10   got $&w8   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (9+2.85)*Tn
+meas tran w9 FIND word AT=$&tt
+if abs(w9 - 16) < 0.5
+  echo "vec  9: 1000 + 1000 + 0 = 16   got $&w9   OK"
+else
+  echo "vec  9: 1000 + 1000 + 0 = 16   got $&w9   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (10+2.85)*Tn
+meas tran w10 FIND word AT=$&tt
+if abs(w10 - 1) < 0.5
+  echo "vec 10: 0000 + 0000 + 1 =  1   got $&w10   OK"
+else
+  echo "vec 10: 0000 + 0000 + 1 =  1   got $&w10   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (11+2.85)*Tn
+meas tran w11 FIND word AT=$&tt
+if abs(w11 - 16) < 0.5
+  echo "vec 11: 1111 + 0001 + 0 = 16   got $&w11   OK"
+else
+  echo "vec 11: 1111 + 0001 + 0 = 16   got $&w11   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (12+2.85)*Tn
+meas tran w12 FIND word AT=$&tt
+if abs(w12 - 9) < 0.5
+  echo "vec 12: 0110 + 0011 + 0 =  9   got $&w12   OK"
+else
+  echo "vec 12: 0110 + 0011 + 0 =  9   got $&w12   *** ERROR ***"
+  let nerr = nerr + 1
+end
+let tt = (13+2.85)*Tn
+meas tran w13 FIND word AT=$&tt
+if abs(w13 - 16) < 0.5
+  echo "vec 13: 1010 + 0101 + 1 = 16   got $&w13   OK"
+else
+  echo "vec 13: 1010 + 0101 + 1 = 16   got $&w13   *** ERROR ***"
+  let nerr = nerr + 1
+end
+echo "functional errors at fmax = $&nerr"
+
+let td1 = (3-0.2)*Tn
+let tde = 3*Tn + 30e-12
+let tdk = 3*Tn + 20e-12
+meas tran tpd_s0 TRIG v(xdut.c0) VAL=0.9 TD=$&td1 RISE=1 TARG v(xdut.s0) VAL=0.9 TD=$&td1 FALL=1
+meas tran tpd_s1 TRIG v(xdut.c0) VAL=0.9 TD=$&td1 RISE=1 TARG v(xdut.s1) VAL=0.9 TD=$&tde FALL=1
+meas tran tpd_s2 TRIG v(xdut.c0) VAL=0.9 TD=$&td1 RISE=1 TARG v(xdut.s2) VAL=0.9 TD=$&tde FALL=1
+meas tran tpd_s3 TRIG v(xdut.c0) VAL=0.9 TD=$&td1 RISE=1 TARG v(xdut.s3) VAL=0.9 TD=$&tde FALL=1
+meas tran tpd_c4 TRIG v(xdut.c0) VAL=0.9 TD=$&td1 RISE=1 TARG v(xdut.c4) VAL=0.9 TD=$&tde RISE=1
+let tpd_max = max(max(max(tpd_s0,tpd_s1),max(tpd_s2,tpd_s3)),tpd_c4)
+meas tran tcq_crit TRIG v(clk) VAL=0.9 TD=$&td1 RISE=1 TARG v(xdut.c0) VAL=0.9 TD=$&td1 RISE=1
+meas tran t_delta  TRIG v(clk) VAL=0.9 TD=$&td1 RISE=1 TARG v(ckd) VAL=0.9 TD=$&tdk RISE=1
+meas tran tev_c4 TRIG v(ckd) VAL=0.9 TD=$&tdk RISE=1 TARG v(xdut.c4) VAL=0.9 TD=$&tde RISE=1
+meas tran tev_s3 TRIG v(ckd) VAL=0.9 TD=$&tdk RISE=1 TARG v(xdut.s3) VAL=0.9 TD=$&tde FALL=1
+meas tran tev_s2 TRIG v(ckd) VAL=0.9 TD=$&tdk RISE=1 TARG v(xdut.s2) VAL=0.9 TD=$&tde FALL=1
+meas tran tev_s1 TRIG v(ckd) VAL=0.9 TD=$&tdk RISE=1 TARG v(xdut.s1) VAL=0.9 TD=$&tde FALL=1
+let tev_max = max(max(tev_s1,tev_s2),max(tev_s3,tev_c4))
+meas tran tlo_s3 TRIG v(clk) VAL=0.9 TD=$&td1 RISE=1 TARG v(xdut.s3) VAL=0.9 TD=$&tde FALL=1
+meas tran tlo_c4 TRIG v(clk) VAL=0.9 TD=$&td1 RISE=1 TARG v(xdut.c4) VAL=0.9 TD=$&tde RISE=1
+
+let tr1 = (4-0.2)*Tn
+meas tran tlh_s0 TRIG v(xdut.c0) VAL=0.9 TD=$&tr1 FALL=1 TARG v(xdut.s0) VAL=0.9 TD=$&tr1 RISE=1
+meas tran trv_s1 TRIG v(clk) VAL=0.9 TD=$&tr1 RISE=1 TARG v(xdut.s1) VAL=0.9 TD=$&tr1 RISE=1
+meas tran trv_s2 TRIG v(clk) VAL=0.9 TD=$&tr1 RISE=1 TARG v(xdut.s2) VAL=0.9 TD=$&tr1 RISE=1
+meas tran trv_s3 TRIG v(clk) VAL=0.9 TD=$&tr1 RISE=1 TARG v(xdut.s3) VAL=0.9 TD=$&tr1 RISE=1
+meas tran trv_c4 TRIG v(clk) VAL=0.9 TD=$&tr1 RISE=1 TARG v(xdut.c4) VAL=0.9 TD=$&tr1 FALL=1
+
+let pwr = -v(vdd)*i(VDD)
+let p1 = 2*Tn
+let p2 = 16*Tn
+meas tran pavg AVG pwr FROM=$&p1 TO=$&p2
+let pdp = pavg*tpd_max
+let edp = pavg*tpd_max*tpd_max
+let e_cycle = pavg*Tn
+
+let fmax_meas = 1/Tn
+let fmax_formula = 1/(tpd_max + tsu_ff + th_ff)
+let Tmin_budget = t_delta + tev_max + tsu_ff
+
+echo
+echo "################ SUMMARY : HYBRID (STATIC PREFIX + 2-STACK DOMINO) ################"
+echo "--- critical vector A=1111 B=0000, C0 0->1 (C0 50% -> out 50%) ---"
+print tpd_s0 tpd_s1 tpd_s2 tpd_s3 tpd_c4 tpd_max
+echo "--- path split ---"
+print tcq_crit t_delta tev_s1 tev_s2 tev_s3 tev_c4 tev_max tlo_s3 tlo_c4
+echo "--- reverse vector C0 1->0 ---"
+print tlh_s0 trv_s1 trv_s2 trv_s3 trv_c4
+echo "--- clock / timing ---"
+print fmax_meas Tn fmax_formula Tmin_budget
+echo "--- power at fmax ---"
+print pavg pdp edp e_cycle
+echo "DELTA used = $dval"
+
+let x1 = (3-0.2)*Tn
+let x2 = (4+0.3)*Tn
+set curplottitle = "Neha-Ravula-2025102085-Q1-part9-hybrid-critical-path-at-fmax"
+plot v(clk) v(ckd)+2 v(xdut.c0)+4 v(xdut.c4)+6 v(xdut.s0)+8 v(xdut.s1)+10 v(xdut.s2)+12 v(xdut.s3)+14 xlimit $&x1 $&x2
+set curplottitle = "Neha-Ravula-2025102085-Q1-part10-hybrid-outputs-at-fmax"
+plot v(clk) v(qs0)+2 v(qs1)+4 v(qs2)+6 v(qs3)+8 v(qc4)+10
+set curplottitle = "Neha-Ravula-2025102085-Q1-part11-hybrid-supply-current-at-fmax"
+plot -i(VDD)
+.endc
+.end

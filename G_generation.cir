@@ -1,0 +1,72 @@
+.include TSMC_180nm.txt
+.temp 27
+
+.param L=0.18u
+.param Wn_nand=4.5u
+.param Wp_nand=4.5u
+
+.param Wn_inv=2.25u
+.param Wp_inv=4.5u
+
+.param VDD_VAL=1.8
+
+VDD vdd 0 DC {VDD_VAL}
+
+VA A 0 PULSE(0 1.8 20n 100p 100p 20n 40n)
+VB B 0 PULSE(0 1.8 10n 100p 100p 20n 40n)
+
+MP1 Nnand A vdd vdd CMOSP W={Wp_nand} L={L}
++ AS={2.5*L*Wp_nand} AD={2.5*L*Wp_nand}
++ PS={5*L+2*Wp_nand} PD={5*L+2*Wp_nand}
+
+MP2 Nnand B vdd vdd CMOSP W={Wp_nand} L={L}
++ AS={2.5*L*Wp_nand} AD={2.5*L*Wp_nand}
++ PS={5*L+2*Wp_nand} PD={5*L+2*Wp_nand}
+
+MN1 Nnand A Nmid 0 CMOSN W={Wn_nand} L={L}
++ AS={2.5*L*Wn_nand} AD={2.5*L*Wn_nand}
++ PS={5*L+2*Wn_nand} PD={5*L+2*Wn_nand}
+
+MN2 Nmid B 0 0 CMOSN W={Wn_nand} L={L}
++ AS={2.5*L*Wn_nand} AD={2.5*L*Wn_nand}
++ PS={5*L+2*Wn_nand} PD={5*L+2*Wn_nand}
+
+MP3 G Nnand vdd vdd CMOSP W={Wp_inv} L={L}
++ AS={2.5*L*Wp_inv} AD={2.5*L*Wp_inv}
++ PS={5*L+2*Wp_inv} PD={5*L+2*Wp_inv}
+
+MN3 G Nnand 0 0 CMOSN W={Wn_inv} L={L}
++ AS={2.5*L*Wn_inv} AD={2.5*L*Wn_inv}
++ PS={5*L+2*Wn_inv} PD={5*L+2*Wn_inv}
+
+CLOAD G 0 10f
+
+.tran 10p 100n
+
+.control
+run
+
+set hcopypscolor=1
+set color0=white
+set color1=black
+
+set curplottitle = "Neha Ravula 2025102085"
+plot V(A) V(B) V(G)
+
+meas tran tplh_A TRIG V(A) VAL=0.9 RISE=1
++ TARG V(G) VAL=0.9 RISE=1
+
+meas tran tphl_B TRIG V(B) VAL=0.9 FALL=1
++ TARG V(G) VAL=0.9 FALL=1
+
+let avg_delay=(tplh_A+tphl_B)/2
+print avg_delay
+
+let isupply=-i(VDD)
+meas tran avg_current AVG isupply FROM=5n TO=100n
+
+let pwr=v(vdd)*isupply
+meas tran avg_power AVG pwr FROM=5n TO=100n
+
+.endc
+.end

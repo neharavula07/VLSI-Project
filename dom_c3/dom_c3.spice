@@ -1,0 +1,65 @@
+* NGSPICE file created from dom_c3.ext - technology: scmos
+
+.subckt dom_c3 P0 P1 P2 G0 G1 G2 C0 CKD C3 VDD GND
+M1000 GND D C3 GND nfet w=2.25u l=0.18u
++  ad=3.0375p pd=15.3u as=1.0125p ps=5.4u
+M1001 D G2 a_7_10# GND nfet w=4.5u l=0.18u
++  ad=8.1p pd=39.6u as=24.705p ps=55.98u
+M1002 a_94_105# G1 a_7_10# GND nfet w=4.5u l=0.18u
++  ad=1.62p pd=9.72u as=0p ps=0u
+M1003 D P2 a_94_105# GND nfet w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1004 a_158_99# G0 a_7_10# GND nfet w=4.5u l=0.18u
++  ad=1.62p pd=9.72u as=0p ps=0u
+M1005 VDD D C3 VDD pfet w=4.5u l=0.18u
++  ad=2.5839p pd=11.7u as=2.025p ps=9.9u
+M1006 a_158_105# P1 a_158_99# GND nfet w=4.5u l=0.18u
++  ad=1.62p pd=9.72u as=0p ps=0u
+M1007 VDD C3 D VDD pfet w=0.27u l=0.36u
++  ad=0p pd=0u as=2.1789p ps=11.52u
+M1008 D CKD VDD VDD pfet w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1009 D P2 a_158_105# GND nfet w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1010 a_222_93# C0 a_7_10# GND nfet w=4.5u l=0.18u
++  ad=1.62p pd=9.72u as=0p ps=0u
+M1011 a_222_105# P1 a_222_99# GND nfet w=4.5u l=0.18u
++  ad=1.62p pd=9.72u as=1.62p ps=9.72u
+M1012 a_7_10# CKD GND GND nfet w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1013 a_222_99# P0 a_222_93# GND nfet w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1014 D P2 a_222_105# GND nfet w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 CKD D 0.08fF
+C1 CKD VDD 1.84fF
+C2 P0 C0 0.03fF
+C3 CKD a_7_10# 0.14fF
+C4 G1 P2 0.03fF
+C5 P0 P2 0.08fF
+C6 P1 P2 0.55fF
+C7 GND C0 0.23fF
+C8 GND P2 0.44fF
+C9 P0 P1 0.49fF
+C10 GND G1 0.27fF
+C11 G0 P1 0.03fF
+C12 C0 a_7_10# 0.18fF
+C13 D P2 0.01fF
+C14 GND P0 0.35fF
+C15 GND P1 0.40fF
+C16 a_7_10# P2 0.04fF
+C17 GND G0 0.25fF
+C18 a_7_10# G1 0.18fF
+C19 D GND 1.34fF
+C20 G0 a_7_10# 0.18fF
+C21 GND G2 0.29fF
+C22 GND a_7_10# 3.71fF
+C23 C3 GND 0.72fF
+C24 D VDD 0.71fF
+C25 G2 a_7_10# 0.28fF
+C26 D C3 0.25fF
+C27 CKD GND 1.68fF
+C28 C3 VDD 0.69fF
+C29 P0 0 0.00fF
+C30 VDD 0 0.02fF
+.ends

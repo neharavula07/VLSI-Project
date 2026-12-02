@@ -1,0 +1,223 @@
+* =====================================================================
+* tspc_postlayout.cir  -  PRE-LAYOUT vs POST-LAYOUT  (TSPC positive-edge D flip-flop)
+* TSMC 180nm | VDD = 1.8 V | L = 0.18 um | 27 C
+*   X..S : schematic netlist          (supply VDDS -> power of schematic)
+*   X..L : netlist extracted by MAGIC from tspc.mag (ext2spice, with
+*          parasitic capacitances; nfet/pfet renamed CMOSN/CMOSP)
+*                                       (supply VDDL -> power of layout)
+* Both get the same stimulus and the same load, so every measurement is
+* printed for both and the % change is reported.
+* =====================================================================
+.include TSMC_180nm.txt
+.temp 27
+.options noinit
+
+*---------------- pre-layout (schematic) ----------------
+.subckt tspc_sch D CLK Q VDD GND
+MP1 A D VDD VDD CMOSP W=3.6u L=0.18u AS=1.62p AD=1.62p PS=8.1u PD=8.1u
+MP2 X CLK A VDD CMOSP W=3.6u L=0.18u AS=1.62p AD=1.62p PS=8.1u PD=8.1u
+MN1 X D GND GND CMOSN W=1.8u L=0.18u AS=0.81p AD=0.81p PS=4.5u PD=4.5u
+MP3 Y CLK VDD VDD CMOSP W=1.8u L=0.18u AS=0.81p AD=0.81p PS=4.5u PD=4.5u
+MN2 Y X B GND CMOSN W=3.6u L=0.18u AS=1.62p AD=1.62p PS=8.1u PD=8.1u
+MN3 B CLK GND GND CMOSN W=3.6u L=0.18u AS=1.62p AD=1.62p PS=8.1u PD=8.1u
+MP4 QB Y VDD VDD CMOSP W=3.6u L=0.18u AS=1.62p AD=1.62p PS=8.1u PD=8.1u
+MN4 QB CLK C GND CMOSN W=3.6u L=0.18u AS=1.62p AD=1.62p PS=8.1u PD=8.1u
+MN5 C Y GND GND CMOSN W=3.6u L=0.18u AS=1.62p AD=1.62p PS=8.1u PD=8.1u
+MP5 Q QB VDD VDD CMOSP W=7.2u L=0.18u AS=3.24p AD=3.24p PS=15.3u PD=15.3u
+MN6 Q QB GND GND CMOSN W=3.6u L=0.18u AS=1.62p AD=1.62p PS=8.1u PD=8.1u
+.ends
+
+*---------------- post-layout (extracted from tspc.mag) ----------------
+
+.subckt tspc_lay D CLK Q VDD GND
+M1000 VDD CLK Y VDD CMOSP w=1.8u l=0.18u
++  ad=7.29p pd=36u as=0.81p ps=4.5u
+M1001 X D GND GND CMOSN w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=5.67p ps=28.8u
+M1002 X CLK a_7_98# VDD CMOSP w=3.6u l=0.18u
++  ad=1.62p pd=8.1u as=1.296p ps=7.92u
+M1003 a_61_24# Y GND GND CMOSN w=3.6u l=0.18u
++  ad=1.296p pd=7.92u as=0p ps=0u
+M1004 QB CLK a_61_24# GND CMOSN w=3.6u l=0.18u
++  ad=1.62p pd=8.1u as=0p ps=0u
+M1005 a_7_98# D VDD VDD CMOSP w=3.6u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1006 Q QB GND GND CMOSN w=3.6u l=0.18u
++  ad=1.62p pd=8.1u as=0p ps=0u
+M1007 QB Y VDD VDD CMOSP w=3.6u l=0.18u
++  ad=1.62p pd=8.1u as=0p ps=0u
+M1008 Q QB VDD VDD CMOSP w=7.2u l=0.18u
++  ad=3.24p pd=15.3u as=0p ps=0u
+M1009 a_35_24# X Y GND CMOSN w=3.6u l=0.18u
++  ad=1.296p pd=7.92u as=1.62p ps=8.1u
+M1010 GND CLK a_35_24# GND CMOSN w=3.6u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 GND Y 0.51fF
+C1 QB GND 0.72fF
+C2 D GND 0.35fF
+C3 CLK X 0.32fF
+C4 QB Y 0.05fF
+C5 VDD Y 0.31fF
+C6 QB VDD 0.56fF
+C7 D VDD 0.06fF
+C8 GND Q 0.55fF
+C9 GND CLK 1.51fF
+C10 GND X 0.68fF
+C11 CLK Y 0.45fF
+C12 Y X 0.04fF
+C13 QB Q 0.05fF
+C14 VDD Q 0.98fF
+C15 QB CLK 0.51fF
+C16 CLK VDD 0.40fF
+C17 D CLK 0.12fF
+C18 VDD X 0.06fF
+C19 D X 0.05fF
+C20 VDD 0 0.02fF
+.ends
+
+VDDS vdds 0 DC 1.8
+VDDL vddl 0 DC 1.8
+VCLK clk 0 PULSE(0 1.8 1.95n 100p 100p 0.9n 2n)
+* functional / clk-to-Q input
+VD1 d1 0 PWL(0 0 3.5n 0 3.6n 1.8 5.5n 1.8 5.6n 0 7.5n 0 7.6n 1.8 11.5n 1.8 11.6n 0)
+* setup / hold probe: D goes LOW tsu before the edge at 6 ns and back HIGH th after it
+.param tsu=500p
+.param th=500p
+VD2 d2 0 PWL(0 1.8 {6n-tsu-50p} 1.8 {6n-tsu+50p} 0 {6n+th-50p} 0 {6n+th+50p} 1.8)
+XS1 d1 clk q1s vdds 0 tspc_sch
+XL1 d1 clk q1l vddl 0 tspc_lay
+XS2 d2 clk q2s vdds 0 tspc_sch
+XL2 d2 clk q2l vddl 0 tspc_lay
+* fan-out load (same as tspc_dff.cir)
+MLN1 0 q1s 0 0 CMOSN W=10.8u L=0.18u
+MLP1 vdds q1s vdds vdds CMOSP W=17.1u L=0.18u
+MLN2 0 q1l 0 0 CMOSN W=10.8u L=0.18u
+MLP2 vddl q1l vddl vddl CMOSP W=17.1u L=0.18u
+MLN3 0 q2s 0 0 CMOSN W=10.8u L=0.18u
+MLP3 vdds q2s vdds vdds CMOSP W=17.1u L=0.18u
+MLN4 0 q2l 0 0 CMOSN W=10.8u L=0.18u
+MLP4 vddl q2l vddl vddl CMOSP W=17.1u L=0.18u
+.tran 1p 10n
+.control
+set hcopypscolor = 1
+set color0 = white
+set color1 = black
+run
+set curplottitle = "Neha-Ravula-2025102085-Q1-part5-tspc-pre-vs-post"
+plot v(clk) v(d1)+2 v(q1s)+4 v(q1l)+4
+meas tran tcqlh_sch TRIG v(clk) VAL=0.9 TD=3n RISE=1 TARG v(q1s) VAL=0.9 TD=3n RISE=1
+meas tran tcqlh_lay TRIG v(clk) VAL=0.9 TD=3n RISE=1 TARG v(q1l) VAL=0.9 TD=3n RISE=1
+meas tran tcqhl_sch TRIG v(clk) VAL=0.9 TD=5n RISE=1 TARG v(q1s) VAL=0.9 TD=5n FALL=1
+meas tran tcqhl_lay TRIG v(clk) VAL=0.9 TD=5n RISE=1 TARG v(q1l) VAL=0.9 TD=5n FALL=1
+let tcq_sch = (tcqlh_sch + tcqhl_sch)/2
+let tcq_lay = (tcqlh_lay + tcqhl_lay)/2
+* the two flip-flops on each supply: report the power of the d1 one only is not
+* separable, so power = both flip-flops of that netlist
+let pws = -v(vdds)*i(VDDS)
+let pwl = -v(vddl)*i(VDDL)
+meas tran pavg_sch AVG pws FROM=2n TO=10n
+meas tran pavg_lay AVG pwl FROM=2n TO=10n
+let d_tcqlh = 100*(tcqlh_lay - tcqlh_sch)/tcqlh_sch
+let d_tcqhl = 100*(tcqhl_lay - tcqhl_sch)/tcqhl_sch
+let d_tcq = 100*(tcq_lay - tcq_sch)/tcq_sch
+let d_pavg = 100*(pavg_lay - pavg_sch)/pavg_sch
+echo
+echo "================ PRE vs POST LAYOUT ================"
+print tcqlh_sch tcqlh_lay d_tcqlh
+print tcqhl_sch tcqhl_lay d_tcqhl
+print tcq_sch tcq_lay d_tcq
+print pavg_sch pavg_lay d_pavg
+* reference clk-to-Q (generous setup/hold) for the 10 % push-out criterion
+meas tran tref_s TRIG v(clk) VAL=0.9 TD=5.5n RISE=1 TARG v(q2s) VAL=0.9 TD=5.5n FALL=1
+meas tran tref_l TRIG v(clk) VAL=0.9 TD=5.5n RISE=1 TARG v(q2l) VAL=0.9 TD=5.5n FALL=1
+set lim_s = "$&tref_s"
+set lim_l = "$&tref_l"
+let lims = 1.1*tref_s
+let liml = 1.1*tref_l
+set lim_s = "$&lims"
+set lim_l = "$&liml"
+
+echo
+echo "========== SETUP sweep (th = 500p) : schematic / layout =========="
+set su_s = none
+set su_l = none
+set sd_s = 0
+set sd_l = 0
+foreach t 200p 180p 160p 150p 140p 130p 120p 110p 100p 90p 80p 70p 60p 50p 40p 30p 20p 10p 0
+  alterparam tsu = $t
+  reset
+  run
+  meas tran qs FIND v(q2s) AT=7.9n
+  meas tran ql FIND v(q2l) AT=7.9n
+  meas tran cs TRIG v(clk) VAL=0.9 TD=5.5n RISE=1 TARG v(q2s) VAL=0.9 TD=5.5n FALL=1
+  meas tran cl TRIG v(clk) VAL=0.9 TD=5.5n RISE=1 TARG v(q2l) VAL=0.9 TD=5.5n FALL=1
+  if $sd_s = 0
+    if qs < 0.9
+      if cs <= $lim_s
+        set su_s = $t
+      else
+        set sd_s = 1
+      end
+    else
+      set sd_s = 1
+    end
+  end
+  if $sd_l = 0
+    if ql < 0.9
+      if cl <= $lim_l
+        set su_l = $t
+      else
+        set sd_l = 1
+      end
+    else
+      set sd_l = 1
+    end
+  end
+  echo "tsu = $t : sch q=$&qs   lay q=$&ql"
+end
+
+echo
+echo "========== HOLD sweep (tsu = 500p) : schematic / layout =========="
+alterparam tsu = 500p
+set ho_s = none
+set ho_l = none
+set hd_s = 0
+set hd_l = 0
+foreach t 150p 120p 100p 90p 80p 70p 60p 50p 40p 30p 20p 10p 0 -20p -50p
+  alterparam th = $t
+  reset
+  run
+  meas tran qs FIND v(q2s) AT=7.9n
+  meas tran ql FIND v(q2l) AT=7.9n
+  meas tran cs TRIG v(clk) VAL=0.9 TD=5.5n RISE=1 TARG v(q2s) VAL=0.9 TD=5.5n FALL=1
+  meas tran cl TRIG v(clk) VAL=0.9 TD=5.5n RISE=1 TARG v(q2l) VAL=0.9 TD=5.5n FALL=1
+  if $hd_s = 0
+    if qs < 0.9
+      if cs <= $lim_s
+        set ho_s = $t
+      else
+        set hd_s = 1
+      end
+    else
+      set hd_s = 1
+    end
+  end
+  if $hd_l = 0
+    if ql < 0.9
+      if cl <= $lim_l
+        set ho_l = $t
+      else
+        set hd_l = 1
+      end
+    else
+      set hd_l = 1
+    end
+  end
+  echo "th = $t : sch q=$&qs   lay q=$&ql"
+end
+echo
+echo "================ TSPC SETUP / HOLD ================"
+echo "setup time : schematic = $su_s   layout = $su_l"
+echo "hold time  : schematic = $ho_s   layout = $ho_l"
+.endc
+.end

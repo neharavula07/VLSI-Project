@@ -1,0 +1,185 @@
+
+.include TSMC_180nm.txt
+.temp 27
+
+.param L=0.18u
+.param VDD_VAL=1.8
+
+.param Wn_inv=2.25u
+.param Wp_inv=4.5u
+
+.param Wn_nand=4.5u
+.param Wp_nand=4.5u
+
+.param Wn_nor=2.25u
+.param Wp_nor=9u
+
+VDD vdd 0 DC {VDD_VAL}
+
+VP0 P0 0 DC 1.8
+VP1 P1 0 DC 1.8
+VP2 P2 0 DC 1.8
+VP3 P3 0 DC 1.8
+
+VG0 G0 0 DC 0
+VG1 G1 0 DC 0
+VG2 G2 0 DC 0
+VG3 G3 0 DC 0
+
+VC0 C0 0 PULSE(0 1.8 10n 100p 100p 10n 20n)
+
+.subckt INV A Y VP
+
+MP1 Y A VP VP CMOSP W={Wp_inv} L={L}
++ AS={2.5*L*Wp_inv} AD={2.5*L*Wp_inv}
++ PS={5*L+2*Wp_inv} PD={5*L+2*Wp_inv}
+
+MN1 Y A 0 0 CMOSN W={Wn_inv} L={L}
++ AS={2.5*L*Wn_inv} AD={2.5*L*Wn_inv}
++ PS={5*L+2*Wn_inv} PD={5*L+2*Wn_inv}
+
+.ends INV
+
+.subckt NAND2 A B Y VP
+
+MP1 Y A VP VP CMOSP W={Wp_nand} L={L}
++ AS={2.5*L*Wp_nand} AD={2.5*L*Wp_nand}
++ PS={5*L+2*Wp_nand} PD={5*L+2*Wp_nand}
+
+MP2 Y B VP VP CMOSP W={Wp_nand} L={L}
++ AS={2.5*L*Wp_nand} AD={2.5*L*Wp_nand}
++ PS={5*L+2*Wp_nand} PD={5*L+2*Wp_nand}
+
+MN1 Y A Nmid 0 CMOSN W={Wn_nand} L={L}
++ AS={2.5*L*Wn_nand} AD={2.5*L*Wn_nand}
++ PS={5*L+2*Wn_nand} PD={5*L+2*Wn_nand}
+
+MN2 Nmid B 0 0 CMOSN W={Wn_nand} L={L}
++ AS={2.5*L*Wn_nand} AD={2.5*L*Wn_nand}
++ PS={5*L+2*Wn_nand} PD={5*L+2*Wn_nand}
+
+.ends NAND2
+
+.subckt NOR2 A B Y VP
+
+MP1 Nmid A VP VP CMOSP W={Wp_nor} L={L}
++ AS={2.5*L*Wp_nor} AD={2.5*L*Wp_nor}
++ PS={5*L+2*Wp_nor} PD={5*L+2*Wp_nor}
+
+MP2 Y B Nmid VP CMOSP W={Wp_nor} L={L}
++ AS={2.5*L*Wp_nor} AD={2.5*L*Wp_nor}
++ PS={5*L+2*Wp_nor} PD={5*L+2*Wp_nor}
+
+MN1 Y A 0 0 CMOSN W={Wn_nor} L={L}
++ AS={2.5*L*Wn_nor} AD={2.5*L*Wn_nor}
++ PS={5*L+2*Wn_nor} PD={5*L+2*Wn_nor}
+
+MN2 Y B 0 0 CMOSN W={Wn_nor} L={L}
++ AS={2.5*L*Wn_nor} AD={2.5*L*Wn_nor}
++ PS={5*L+2*Wn_nor} PD={5*L+2*Wn_nor}
+
+.ends NOR2
+
+.subckt AND2 A B Y VP
+
+XN A B N1 VP NAND2
+XI N1 Y VP INV
+
+.ends AND2
+
+.subckt OR2 A B Y VP
+
+XN A B N1 VP NOR2
+XI N1 Y VP INV
+
+.ends OR2
+
+X11 P0 C0 T10 vdd AND2
+X12 G0 T10 C1 vdd OR2
+
+X21 P1 G0 T21 vdd AND2
+X22 P1 P0 T22 vdd AND2
+X23 T22 C0 T23 vdd AND2
+
+X24 G1 T21 T24 vdd OR2
+X25 T24 T23 C2 vdd OR2
+
+X31 P2 G1 T31 vdd AND2
+X32 P2 P1 T32 vdd AND2
+X33 T32 G0 T33 vdd AND2
+
+X34 T32 P0 T34 vdd AND2
+X35 T34 C0 T35 vdd AND2
+
+X36 G2 T31 T36 vdd OR2
+X37 T36 T33 T37 vdd OR2
+X38 T37 T35 C3 vdd OR2
+
+X41 P3 G2 T41 vdd AND2
+X42 P3 P2 T42 vdd AND2
+X43 T42 G1 T43 vdd AND2
+
+X44 T42 P1 T44 vdd AND2
+X45 T44 G0 T45 vdd AND2
+
+X46 T44 P0 T46 vdd AND2
+X47 T46 C0 T47 vdd AND2
+
+X48 G3 T41 T48 vdd OR2
+X49 T48 T43 T49 vdd OR2
+X50 T49 T45 T50 vdd OR2
+X51 T50 T47 C4 vdd OR2
+
+CC1 C1 0 10f
+CC2 C2 0 10f
+CC3 C3 0 10f
+CC4 C4 0 10f
+
+.tran 10p 100n
+
+.control
+
+run
+
+set hcopypscolor=1
+set color0=white
+set color1=black
+
+set curplottitle = "Neha Ravula 2025102085"
+plot v(C0) v(C1) v(C2) v(C3) v(C4)
+
+meas tran t_c1_rise TRIG v(C0) VAL=0.9 RISE=1
++ TARG v(C1) VAL=0.9 RISE=1
+
+meas tran t_c2_rise TRIG v(C0) VAL=0.9 RISE=1
++ TARG v(C2) VAL=0.9 RISE=1
+
+meas tran t_c3_rise TRIG v(C0) VAL=0.9 RISE=1
++ TARG v(C3) VAL=0.9 RISE=1
+
+meas tran t_c4_rise TRIG v(C0) VAL=0.9 RISE=1
++ TARG v(C4) VAL=0.9 RISE=1
+
+meas tran t_c4_fall TRIG v(C0) VAL=0.9 FALL=1
++ TARG v(C4) VAL=0.9 FALL=1
+
+let avg_delay=(t_c4_rise+t_c4_fall)/2
+
+print t_c1_rise
+print t_c2_rise
+print t_c3_rise
+print t_c4_rise
+print t_c4_fall
+print avg_delay
+
+let isupply=-i(VDD)
+
+meas tran avg_current AVG isupply FROM=5n TO=100n
+
+let pwr=v(vdd)*isupply
+
+meas tran avg_power AVG pwr FROM=5n TO=100n
+
+.endc
+
+.end

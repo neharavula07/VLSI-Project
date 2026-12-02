@@ -1,0 +1,52 @@
+.include TSMC_180nm.txt
+.temp 27
+
+.param L=0.18u
+.param Wn=3.6u
+.param Wp=3.6u
+.param VDD_VAL=1.8
+
+VDD vdd 0 DC {VDD_VAL}
+
+VA A 0 PULSE(0 1.8 20n 100p 100p 20n 40n)
+VB B 0 PULSE(0 1.8 10n 100p 100p 20n 40n)
+
+MP1 Y A vdd vdd CMOSP W={Wp} L={L}
++ AS={2.5*L*Wp} AD={2.5*L*Wp}
++ PS={5*L+2*Wp} PD={5*L+2*Wp}
+MP2 Y B vdd vdd CMOSP W={Wp} L={L}
++ AS={2.5*L*Wp} AD={2.5*L*Wp}
++ PS={5*L+2*Wp} PD={5*L+2*Wp}
+
+MN1 Y A Nmid 0 CMOSN W={Wn} L={L}
++ AS={2.5*L*Wn} AD={2.5*L*Wn}
++ PS={5*L+2*Wn} PD={5*L+2*Wn}
+MN2 Nmid B 0 0 CMOSN W={Wn} L={L}
++ AS={2.5*L*Wn} AD={2.5*L*Wn}
++ PS={5*L+2*Wn} PD={5*L+2*Wn}
+
+CLOAD Y 0 10f
+
+.tran 10p 100n
+
+.control
+run
+
+set hcopypscolor = 1
+set color0=white
+set color1=black
+
+plot V(A) V(B) V(Y)
+
+meas tran tphl_A TRIG V(A) VAL=0.9 RISE=1
++ TARG V(Y) VAL=0.9 FALL=1
+meas tran tplh_B TRIG V(B) VAL=0.9 FALL=1
++ TARG V(Y) VAL=0.9 RISE=1
+
+meas tran avg_current AVG I(VDD) FROM=5n TO=100n
+let pwr = -v(vdd)*i(VDD)
+meas tran avg_power AVG pwr FROM=5n TO=100n
+
+.endc
+
+.end

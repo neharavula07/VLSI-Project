@@ -1,0 +1,28 @@
+[*]
+[*] GTKWave Analyzer v3.3.124 (w)1999-2025 BSI
+[*] Tue Nov 10 17:01:38 2026
+[*]
+[dumpfile] "/home/neharavula/Desktop/VLSI_PROJECT/CLA4.vcd"
+[dumpfile_mtime] "Tue Nov 10 17:00:21 2026"
+[dumpfile_size] 2048
+[savefile] "/home/neharavula/Desktop/VLSI_PROJECT/CLA4_stimulation.gtkw"
+[timestart] 12210
+[size] 1920 988
+[pos] -46 -46
+*-14.000000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 209
+[signals_width] 78
+[sst_expanded] 1
+[sst_vpaned_height] 292
+@22
+cla4_tb.A[3:0]
+cla4_tb.B[3:0]
+@28
+cla4_tb.Cin
+cla4_tb.Cout
+@22
+cla4_tb.S[3:0]
+@29
+cla4_tb.clk
+[pattern_trace] 1
+[pattern_trace] 0

@@ -1,0 +1,84 @@
+* =====================================================================
+* nand2_postlayout.cir  -  PRE-LAYOUT vs POST-LAYOUT  (NAND2 Wn/Wp = 4.5/4.5 um)
+* TSMC 180nm | VDD = 1.8 V | L = 0.18 um | 27 C
+*   X..S : schematic netlist          (supply VDDS -> power of schematic)
+*   X..L : netlist extracted by MAGIC from nand2.mag (ext2spice, with
+*          parasitic capacitances; nfet/pfet renamed CMOSN/CMOSP)
+*                                       (supply VDDL -> power of layout)
+* Both get the same stimulus and the same load, so every measurement is
+* printed for both and the % change is reported.
+* =====================================================================
+.include TSMC_180nm.txt
+.temp 27
+.options noinit
+
+*---------------- pre-layout (schematic) ----------------
+.subckt nand2_sch A B Y VDD GND
+MP1 Y A VDD VDD CMOSP W=4.5u L=0.18u AS=2.025p AD=2.025p PS=9.9u PD=9.9u
+MP2 Y B VDD VDD CMOSP W=4.5u L=0.18u AS=2.025p AD=2.025p PS=9.9u PD=9.9u
+MN1 Y A Nmid GND CMOSN W=4.5u L=0.18u AS=2.025p AD=2.025p PS=9.9u PD=9.9u
+MN2 Nmid B GND GND CMOSN W=4.5u L=0.18u AS=2.025p AD=2.025p PS=9.9u PD=9.9u
+.ends
+
+*---------------- post-layout (extracted from nand2.mag) ----------------
+
+.subckt nand2_lay A B Y VDD GND
+M1000 a_7_10# B GND GND CMOSN w=4.5u l=0.18u
++  ad=2.43p pd=10.08u as=2.025p ps=9.9u
+M1001 Y A a_7_10# GND CMOSN w=4.5u l=0.18u
++  ad=2.025p pd=9.9u as=0p ps=0u
+M1002 Y B VDD VDD CMOSP w=4.5u l=0.18u
++  ad=2.43p pd=10.08u as=4.05p ps=19.8u
+M1003 VDD A Y VDD CMOSP w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 A B 0.07fF
+C1 Y VDD 1.16fF
+C2 VDD A 0.14fF
+C3 Y A 0.20fF
+C4 B GND 0.12fF
+C5 VDD B 0.14fF
+C6 Y GND 0.12fF
+C7 Y B 0.05fF
+C8 A GND 0.11fF
+C9 Y 0 0.00fF
+C10 VDD 0 0.02fF
+.ends
+
+VDDS vdds 0 DC 1.8
+VDDL vddl 0 DC 1.8
+VA A 0 PULSE(0 1.8 20n 100p 100p 20n 40n)
+VB B 0 PULSE(0 1.8 10n 100p 100p 20n 40n)
+XS A B YS vdds 0 nand2_sch
+XL A B YL vddl 0 nand2_lay
+CLS YS 0 10f
+CLL YL 0 10f
+.tran 10p 100n
+.control
+run
+set hcopypscolor = 1
+set color0 = white
+set color1 = black
+set curplottitle = "Neha-Ravula-2025102085-Q1-part5-nand2-pre-vs-post"
+plot v(A) v(B)+2 v(YS)+4 v(YL)+4
+meas tran tphl_sch TRIG v(A) VAL=0.9 RISE=1 TARG v(YS) VAL=0.9 FALL=1
+meas tran tphl_lay TRIG v(A) VAL=0.9 RISE=1 TARG v(YL) VAL=0.9 FALL=1
+meas tran tplh_sch TRIG v(B) VAL=0.9 FALL=1 TARG v(YS) VAL=0.9 RISE=1
+meas tran tplh_lay TRIG v(B) VAL=0.9 FALL=1 TARG v(YL) VAL=0.9 RISE=1
+let tpd_sch = (tphl_sch + tplh_sch)/2
+let tpd_lay = (tphl_lay + tplh_lay)/2
+let pws = -v(vdds)*i(VDDS)
+let pwl = -v(vddl)*i(VDDL)
+meas tran pavg_sch AVG pws FROM=5n TO=100n
+meas tran pavg_lay AVG pwl FROM=5n TO=100n
+let d_tphl = 100*(tphl_lay - tphl_sch)/tphl_sch
+let d_tplh = 100*(tplh_lay - tplh_sch)/tplh_sch
+let d_tpd = 100*(tpd_lay - tpd_sch)/tpd_sch
+let d_pavg = 100*(pavg_lay - pavg_sch)/pavg_sch
+echo
+echo "================ PRE vs POST LAYOUT ================"
+print tphl_sch tphl_lay d_tphl
+print tplh_sch tplh_lay d_tplh
+print tpd_sch tpd_lay d_tpd
+print pavg_sch pavg_lay d_pavg
+.endc
+.end

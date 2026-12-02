@@ -1,0 +1,137 @@
+
+.include TSMC_180nm.txt
+.temp 27
+
+.param VDD_VAL=1.8
+.param L=0.18u
+
+.param Wpre=4.5u
+.param Weval=4.5u
+.param Wfooter=4.5u
+
+.param Wn_inv=2.25u
+.param Wp_inv=4.5u
+
+VDD vdd 0 DC {VDD_VAL}
+
+VP0 P0 0 DC 1.8
+VP1 P1 0 DC 1.8
+VP2 P2 0 DC 1.8
+VP3 P3 0 DC 1.8
+
+VG0 G0 0 DC 0
+VG1 G1 0 DC 0
+VG2 G2 0 DC 0
+VG3 G3 0 DC 0
+
+VCLK clk 0 PULSE(0 1.8 10n 100p 100p 10n 20n)
+
+VC0 C0 0 PULSE(0 1.8 10.2n 100p 100p 10n 20n)
+
+MPRE1 D1 clk vdd vdd CMOSP W={Wpre} L={L}
+
+M11 D1 G0 N1 0 CMOSN W={Weval} L={L}
+
+M12 D1 P0 X12 0 CMOSN W={Weval} L={L}
+M13 X12 C0 N1 0 CMOSN W={Weval} L={L}
+
+MF1 N1 clk 0 0 CMOSN W={Wfooter} L={L}
+
+MPO1 C1 D1 vdd vdd CMOSP W={Wp_inv} L={L}
+MNO1 C1 D1 0 0 CMOSN W={Wn_inv} L={L}
+
+MPRE2 D2 clk vdd vdd CMOSP W={Wpre} L={L}
+
+M21 D2 G1 N2 0 CMOSN W={Weval} L={L}
+
+M22 D2 P1 X21 0 CMOSN W={Weval} L={L}
+M23 X21 G0 N2 0 CMOSN W={Weval} L={L}
+
+M24 D2 P1 X22 0 CMOSN W={Weval} L={L}
+M25 X22 P0 X23 0 CMOSN W={Weval} L={L}
+M26 X23 C0 N2 0 CMOSN W={Weval} L={L}
+
+MF2 N2 clk 0 0 CMOSN W={Wfooter} L={L}
+
+MPO2 C2 D2 vdd vdd CMOSP W={Wp_inv} L={L}
+MNO2 C2 D2 0 0 CMOSN W={Wn_inv} L={L}
+
+MPRE3 D3 clk vdd vdd CMOSP W={Wpre} L={L}
+
+M31 D3 G2 N3 0 CMOSN W={Weval} L={L}
+
+M32 D3 P2 X31 0 CMOSN W={Weval} L={L}
+M33 X31 G1 N3 0 CMOSN W={Weval} L={L}
+
+M34 D3 P2 X32 0 CMOSN W={Weval} L={L}
+M35 X32 P1 X33 0 CMOSN W={Weval} L={L}
+M36 X33 G0 N3 0 CMOSN W={Weval} L={L}
+
+M37 D3 P2 X34 0 CMOSN W={Weval} L={L}
+M38 X34 P1 X35 0 CMOSN W={Weval} L={L}
+M39 X35 P0 X36 0 CMOSN W={Weval} L={L}
+M310 X36 C0 N3 0 CMOSN W={Weval} L={L}
+
+MF3 N3 clk 0 0 CMOSN W={Wfooter} L={L}
+
+MPO3 C3 D3 vdd vdd CMOSP W={Wp_inv} L={L}
+MNO3 C3 D3 0 0 CMOSN W={Wn_inv} L={L}
+
+MPRE4 D4 clk vdd vdd CMOSP W={Wpre} L={L}
+
+M41 D4 G3 N4 0 CMOSN W={Weval} L={L}
+
+M42 D4 P3 X41 0 CMOSN W={Weval} L={L}
+M43 X41 G2 N4 0 CMOSN W={Weval} L={L}
+
+M44 D4 P3 X42 0 CMOSN W={Weval} L={L}
+M45 X42 P2 X43 0 CMOSN W={Weval} L={L}
+M46 X43 G1 N4 0 CMOSN W={Weval} L={L}
+
+M47 D4 P3 X44 0 CMOSN W={Weval} L={L}
+M48 X44 P2 X45 0 CMOSN W={Weval} L={L}
+M49 X45 P1 X46 0 CMOSN W={Weval} L={L}
+M410 X46 G0 N4 0 CMOSN W={Weval} L={L}
+
+M411 D4 P3 X47 0 CMOSN W={Weval} L={L}
+M412 X47 P2 X48 0 CMOSN W={Weval} L={L}
+M413 X48 P1 X49 0 CMOSN W={Weval} L={L}
+M414 X49 P0 X410 0 CMOSN W={Weval} L={L}
+M415 X410 C0 N4 0 CMOSN W={Weval} L={L}
+
+MF4 N4 clk 0 0 CMOSN W={Wfooter} L={L}
+
+MPO4 C4 D4 vdd vdd CMOSP W={Wp_inv} L={L}
+MNO4 C4 D4 0 0 CMOSN W={Wn_inv} L={L}
+
+CC1 C1 0 10f
+CC2 C2 0 10f
+CC3 C3 0 10f
+CC4 C4 0 10f
+
+.tran 10p 100n
+
+.control
+run
+
+set hcopypscolor=1
+set color0=white
+set color1=black
+
+set curplottitle = "Neha Ravula 2025102085"
+plot V(clk) V(C0) V(C1) V(C2) V(C3) V(C4)
+
+meas tran t_c4_eval TRIG V(C0) VAL=0.9 RISE=1
++ TARG V(C4) VAL=0.9 RISE=1
+
+meas tran t_precharge TRIG V(clk) VAL=0.9 FALL=1
++ TARG V(C4) VAL=0.9 FALL=1
+
+let isupply=-i(VDD)
+meas tran avg_current AVG isupply FROM=5n TO=100n
+
+let pwr=v(vdd)*isupply
+meas tran avg_power AVG pwr FROM=5n TO=100n
+
+.endc
+.end

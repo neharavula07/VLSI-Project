@@ -1,0 +1,206 @@
+magic
+tech scmos
+timestamp 1796170874
+<< checkpaint >>
+rect -91 -70 375 317
+<< nwell >>
+rect -24 173 308 250
+<< pwell >>
+rect -24 -3 308 173
+<< ntransistor >>
+rect 35 132 37 157
+rect 30 109 80 111
+rect 94 109 144 111
+rect 158 109 208 111
+rect 222 109 272 111
+rect 94 103 144 105
+rect 158 103 208 105
+rect 222 103 272 105
+rect 158 97 208 99
+rect 222 97 272 99
+rect 222 91 272 93
+rect 5 10 7 60
+<< ptransistor >>
+rect 35 179 37 229
+rect 43 179 45 229
+rect 61 179 65 182
+<< ndiffusion >>
+rect 34 132 35 157
+rect 37 132 38 157
+rect 30 111 80 112
+rect 94 111 144 112
+rect 158 111 208 112
+rect 222 111 272 112
+rect 30 90 80 109
+rect 94 105 144 109
+rect 158 105 208 109
+rect 222 105 272 109
+rect 94 90 144 103
+rect 158 99 208 103
+rect 222 99 272 103
+rect 158 90 208 97
+rect 222 93 272 97
+rect 222 90 272 91
+rect 4 10 5 60
+rect 7 10 8 60
+<< pdiffusion >>
+rect 34 179 35 229
+rect 37 179 38 229
+rect 42 179 43 229
+rect 45 179 46 229
+rect 60 179 61 182
+rect 65 179 66 182
+<< ndcontact >>
+rect 30 132 34 157
+rect 38 132 42 157
+rect 30 112 80 116
+rect 94 112 144 116
+rect 158 112 208 116
+rect 222 112 272 116
+rect 30 86 80 90
+rect 94 86 144 90
+rect 158 86 208 90
+rect 222 86 272 90
+rect 0 10 4 60
+rect 8 10 12 60
+<< pdcontact >>
+rect 30 179 34 229
+rect 38 179 42 229
+rect 46 179 50 229
+rect 56 179 60 183
+rect 66 179 70 183
+<< psubstratepcontact >>
+rect 38 123 42 127
+rect -10 1 -6 5
+rect 0 1 4 5
+<< nsubstratencontact >>
+rect 38 242 42 246
+rect 66 242 70 246
+<< polysilicon >>
+rect 35 229 37 232
+rect 43 229 45 236
+rect 61 182 65 185
+rect 35 157 37 179
+rect 43 176 45 179
+rect 61 175 65 179
+rect 35 129 37 132
+rect 23 109 30 111
+rect 80 109 83 111
+rect 91 109 94 111
+rect 144 109 158 111
+rect 208 109 222 111
+rect 272 109 276 111
+rect 87 103 94 105
+rect 144 103 147 105
+rect 155 103 158 105
+rect 208 103 222 105
+rect 272 103 286 105
+rect 151 97 158 99
+rect 208 97 211 99
+rect 219 97 222 99
+rect 272 97 296 99
+rect 215 91 222 93
+rect 272 91 275 93
+rect 5 60 7 68
+rect 5 7 7 10
+<< polycontact >>
+rect 45 232 49 236
+rect 61 171 65 175
+rect 37 161 41 165
+rect 19 107 23 111
+rect 276 109 280 113
+rect 83 101 87 105
+rect 286 103 290 107
+rect 147 95 151 99
+rect 296 97 300 101
+rect 211 89 215 93
+rect 1 64 5 68
+<< metal1 >>
+rect -24 246 308 247
+rect -24 242 38 246
+rect 42 242 66 246
+rect 70 242 308 246
+rect -24 241 308 242
+rect 38 229 42 241
+rect 49 232 50 236
+rect 66 183 70 241
+rect 50 179 56 183
+rect 30 169 34 179
+rect 46 165 50 179
+rect 30 157 34 164
+rect 41 161 50 165
+rect 61 169 65 171
+rect 38 128 42 132
+rect -10 127 42 128
+rect -10 123 38 127
+rect -10 122 42 123
+rect -10 6 -6 122
+rect 46 118 50 161
+rect 30 116 272 118
+rect 80 114 94 116
+rect 144 114 158 116
+rect 208 114 222 116
+rect 0 68 5 69
+rect 8 60 12 80
+rect 19 58 23 107
+rect 50 85 55 86
+rect 83 58 87 101
+rect 114 85 119 86
+rect 147 58 151 95
+rect 178 85 183 86
+rect 211 58 215 89
+rect 242 85 247 86
+rect 276 58 280 109
+rect 286 58 290 103
+rect 296 58 300 97
+rect 0 6 4 10
+rect -24 5 308 6
+rect -24 1 -10 5
+rect -6 1 0 5
+rect 4 1 308 5
+rect -24 0 308 1
+<< m2contact >>
+rect 50 232 55 237
+rect 29 164 34 169
+rect 61 164 66 169
+rect 8 80 13 85
+rect 0 69 5 74
+rect 50 80 55 85
+rect 114 80 119 85
+rect 178 80 183 85
+rect 242 80 247 85
+<< metal2 >>
+rect -20 232 50 237
+rect -20 74 -15 232
+rect 34 164 61 169
+rect 13 80 50 85
+rect 55 80 114 85
+rect 119 80 178 85
+rect 183 80 242 85
+rect 247 80 272 85
+rect -20 69 0 74
+<< labels >>
+rlabel metal1 -24 0 -20 6 0 GND
+port 11 nsew
+rlabel metal1 -24 241 -20 247 0 VDD
+port 10 nsew
+rlabel metal1 1 64 5 68 0 CKD
+port 8 nsew
+rlabel metal1 19 58 23 62 0 G2
+port 6 nsew
+rlabel metal1 276 58 280 62 0 P2
+port 3 nsew
+rlabel metal1 83 58 87 62 0 G1
+port 5 nsew
+rlabel metal1 286 58 290 62 0 P1
+port 2 nsew
+rlabel metal1 147 58 151 62 0 G0
+port 4 nsew
+rlabel metal1 296 58 300 62 0 P0
+port 1 nsew
+rlabel metal1 211 58 215 62 0 C0
+port 7 nsew
+rlabel metal1 30 171 34 175 0 C3
+port 9 nsew
+rlabel metal1 46 120 50 124 0 D
+<< end >>

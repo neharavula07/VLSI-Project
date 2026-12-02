@@ -1,0 +1,40 @@
+* NGSPICE file created from dom_c1.ext - technology: scmos
+
+.subckt dom_c1 P0 G0 C0 CKD C1 VDD GND
+M1000 D G0 a_7_10# GND nfet w=4.5u l=0.18u
++  ad=4.05p pd=19.8u as=8.505p ps=30.78u
+M1001 a_94_93# C0 a_7_10# GND nfet w=4.5u l=0.18u
++  ad=1.62p pd=9.72u as=0p ps=0u
+M1002 VDD D C1 VDD pfet w=4.5u l=0.18u
++  ad=2.5839p pd=11.7u as=2.025p ps=9.9u
+M1003 D P0 a_94_93# GND nfet w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1004 VDD C1 D VDD pfet w=0.27u l=0.36u
++  ad=0p pd=0u as=2.1789p ps=11.52u
+M1005 D CKD VDD VDD pfet w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1006 a_7_10# CKD GND GND nfet w=4.5u l=0.18u
++  ad=0p pd=0u as=3.0375p ps=15.3u
+M1007 GND D C1 GND nfet w=2.25u l=0.18u
++  ad=0p pd=0u as=1.0125p ps=5.4u
+C0 G0 a_7_10# 0.28fF
+C1 P0 a_7_10# 0.04fF
+C2 P0 C0 0.03fF
+C3 VDD CKD 1.84fF
+C4 D GND 1.08fF
+C5 D CKD 0.08fF
+C6 D VDD 0.71fF
+C7 C1 GND 0.72fF
+C8 GND a_7_10# 2.26fF
+C9 CKD a_7_10# 0.14fF
+C10 GND C0 0.23fF
+C11 G0 GND 0.25fF
+C12 GND P0 0.24fF
+C13 C1 VDD 0.69fF
+C14 D C1 0.25fF
+C15 D P0 0.01fF
+C16 GND CKD 1.55fF
+C17 a_7_10# C0 0.18fF
+C18 P0 0 0.00fF
+C19 VDD 0 0.02fF
+.ends

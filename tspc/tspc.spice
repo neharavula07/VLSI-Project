@@ -1,0 +1,47 @@
+* NGSPICE file created from tspc.ext - technology: scmos
+
+.subckt tspc D CLK Q VDD GND
+M1000 VDD CLK Y VDD pfet w=1.8u l=0.18u
++  ad=7.29p pd=36u as=0.81p ps=4.5u
+M1001 X D GND GND nfet w=1.8u l=0.18u
++  ad=0.81p pd=4.5u as=5.67p ps=28.8u
+M1002 X CLK a_7_98# VDD pfet w=3.6u l=0.18u
++  ad=1.62p pd=8.1u as=1.296p ps=7.92u
+M1003 a_61_24# Y GND GND nfet w=3.6u l=0.18u
++  ad=1.296p pd=7.92u as=0p ps=0u
+M1004 QB CLK a_61_24# GND nfet w=3.6u l=0.18u
++  ad=1.62p pd=8.1u as=0p ps=0u
+M1005 a_7_98# D VDD VDD pfet w=3.6u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1006 Q QB GND GND nfet w=3.6u l=0.18u
++  ad=1.62p pd=8.1u as=0p ps=0u
+M1007 QB Y VDD VDD pfet w=3.6u l=0.18u
++  ad=1.62p pd=8.1u as=0p ps=0u
+M1008 Q QB VDD VDD pfet w=7.2u l=0.18u
++  ad=3.24p pd=15.3u as=0p ps=0u
+M1009 a_35_24# X Y GND nfet w=3.6u l=0.18u
++  ad=1.296p pd=7.92u as=1.62p ps=8.1u
+M1010 GND CLK a_35_24# GND nfet w=3.6u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 GND Y 0.51fF
+C1 QB GND 0.72fF
+C2 D GND 0.35fF
+C3 CLK X 0.32fF
+C4 QB Y 0.05fF
+C5 VDD Y 0.31fF
+C6 QB VDD 0.56fF
+C7 D VDD 0.06fF
+C8 GND Q 0.55fF
+C9 GND CLK 1.51fF
+C10 GND X 0.68fF
+C11 CLK Y 0.45fF
+C12 Y X 0.04fF
+C13 QB Q 0.05fF
+C14 VDD Q 0.98fF
+C15 QB CLK 0.51fF
+C16 CLK VDD 0.40fF
+C17 D CLK 0.12fF
+C18 VDD X 0.06fF
+C19 D X 0.05fF
+C20 VDD 0 0.02fF
+.ends

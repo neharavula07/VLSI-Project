@@ -1,0 +1,28 @@
+[*]
+[*] GTKWave Analyzer v3.3.124 (w)1999-2025 BSI
+[*] Tue Nov 10 17:35:41 2026
+[*]
+[dumpfile] "/home/neharavula/Desktop/VLSI_PROJECT/SIMD8.vcd"
+[dumpfile_mtime] "Tue Nov 10 17:04:11 2026"
+[dumpfile_size] 2477
+[savefile] "/home/neharavula/Desktop/VLSI_PROJECT/SIMD8_stimulation.gtkw"
+[timestart] 22600
+[size] 1000 600
+[pos] -1 -1
+*-13.000000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 209
+[signals_width] 102
+[sst_expanded] 1
+[sst_vpaned_height] 157
+@22
+SIMD8_tb.A[7:0]
+SIMD8_tb.B[7:0]
+@28
+SIMD8_tb.Cin
+SIMD8_tb.Cout0
+SIMD8_tb.Cout1
+SIMD8_tb.SIMD_MODE
+@23
+SIMD8_tb.S[7:0]
+[pattern_trace] 1
+[pattern_trace] 0

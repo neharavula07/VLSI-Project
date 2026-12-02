@@ -1,0 +1,247 @@
+
+.include TSMC_180nm.txt
+.temp 27
+
+.param L=0.18u
+.param VDD_VAL=1.8
+
+.param WN_PRE=0.9u
+.param WP_PRE=1.8u
+
+.param WPRE=4.5u
+.param WEVAL_G=4.5u
+.param WEVAL_P=4.5u
+.param WFOOT=6u
+
+.param WN_OUT=2.25u
+.param WP_OUT=4.5u
+
+VDD vdd 0 DC {VDD_VAL}
+
+VP0 P0 0 DC 1.8
+VP1 P1 0 DC 1.8
+VP2 P2 0 DC 1.8
+VP3 P3 0 DC 1.8
+
+VG0 G0 0 DC 0
+VG1 G1 0 DC 0
+VG2 G2 0 DC 0
+VG3 G3 0 DC 0
+
+VCLK clk 0 PULSE(0 1.8 10n 100p 100p 10n 20n)
+
+VC0 C0 0 PULSE(0 1.8 10.2n 100p 100p 10n 20n)
+
+.subckt INV A Y VP
+MP Y A VP VP CMOSP W={WP_PRE} L={L}
++ AS={2.5*L*WP_PRE} AD={2.5*L*WP_PRE}
++ PS={5*L+2*WP_PRE} PD={5*L+2*WP_PRE}
+MN Y A 0 0 CMOSN W={WN_PRE} L={L}
++ AS={2.5*L*WN_PRE} AD={2.5*L*WN_PRE}
++ PS={5*L+2*WN_PRE} PD={5*L+2*WN_PRE}
+.ends INV
+
+.subckt NAND2 A B Y VP
+MP1 Y A VP VP CMOSP W={WP_PRE} L={L}
++ AS={2.5*L*WP_PRE} AD={2.5*L*WP_PRE}
++ PS={5*L+2*WP_PRE} PD={5*L+2*WP_PRE}
+MP2 Y B VP VP CMOSP W={WP_PRE} L={L}
++ AS={2.5*L*WP_PRE} AD={2.5*L*WP_PRE}
++ PS={5*L+2*WP_PRE} PD={5*L+2*WP_PRE}
+MN1 Y A NX 0 CMOSN W={WN_PRE} L={L}
++ AS={2.5*L*WN_PRE} AD={2.5*L*WN_PRE}
++ PS={5*L+2*WN_PRE} PD={5*L+2*WN_PRE}
+MN2 NX B 0 0 CMOSN W={WN_PRE} L={L}
++ AS={2.5*L*WN_PRE} AD={2.5*L*WN_PRE}
++ PS={5*L+2*WN_PRE} PD={5*L+2*WN_PRE}
+.ends NAND2
+
+.subckt AND2 A B Y VP
+XN A B NX VP NAND2
+XI NX Y VP INV
+.ends AND2
+
+.subckt NOR2 A B Y VP
+MP1 NX A VP VP CMOSP W={WP_PRE} L={L}
++ AS={2.5*L*WP_PRE} AD={2.5*L*WP_PRE}
++ PS={5*L+2*WP_PRE} PD={5*L+2*WP_PRE}
+MP2 Y B NX VP CMOSP W={WP_PRE} L={L}
++ AS={2.5*L*WP_PRE} AD={2.5*L*WP_PRE}
++ PS={5*L+2*WP_PRE} PD={5*L+2*WP_PRE}
+MN1 Y A 0 0 CMOSN W={WN_PRE} L={L}
++ AS={2.5*L*WN_PRE} AD={2.5*L*WN_PRE}
++ PS={5*L+2*WN_PRE} PD={5*L+2*WN_PRE}
+MN2 Y B 0 0 CMOSN W={WN_PRE} L={L}
++ AS={2.5*L*WN_PRE} AD={2.5*L*WN_PRE}
++ PS={5*L+2*WN_PRE} PD={5*L+2*WN_PRE}
+.ends NOR2
+
+.subckt OR2 A B Y VP
+XN A B NX VP NOR2
+XI NX Y VP INV
+.ends OR2
+
+VP1G P1G P0 DC 0
+VG1G G1G G0 DC 0
+
+X_P2G P1 P0 P2G vdd AND2
+X_G2_TERM P1 G0 G2_TERM vdd AND2
+X_G2_SUM G1 G2_TERM G2G vdd OR2
+
+X_P3_TMP P2 P1 P3_TMP vdd AND2
+X_P3G P3_TMP P0 P3G vdd AND2
+
+X_G3_T1 P2 G1 G3_T1 vdd AND2
+X_G3_T3 P3_TMP G0 G3_T3 vdd AND2
+X_G3_S1 G2 G3_T1 G3_S1 vdd OR2
+X_G3G G3_S1 G3_T3 G3G vdd OR2
+
+X_P4_T1 P3 P2 P4_T1 vdd AND2
+X_P4_T2 P4_T1 P1 P4_T2 vdd AND2
+X_P4G P4_T2 P0 P4G vdd AND2
+
+X_G4_T1 P3 G2 G4_T1 vdd AND2
+X_G4_TERM2 P4_T1 G1 G4_TERM2 vdd AND2
+
+X_G4_TERM3 P4_T2 G0 G4_TERM3 vdd AND2
+
+X_G4_S1 G3 G4_T1 G4_S1 vdd OR2
+X_G4_S2 G4_S1 G4_TERM2 G4_S2 vdd OR2
+X_G4G G4_S2 G4_TERM3 G4G vdd OR2
+
+MPRE1 D1 clk vdd vdd CMOSP W={WPRE} L={L}
++ AS={2.5*L*WPRE} AD={2.5*L*WPRE}
++ PS={5*L+2*WPRE} PD={5*L+2*WPRE}
+
+M1G D1 G1G N1 0 CMOSN W={WEVAL_G} L={L}
++ AS={2.5*L*WEVAL_G} AD={2.5*L*WEVAL_G}
++ PS={5*L+2*WEVAL_G} PD={5*L+2*WEVAL_G}
+
+M1P D1 P1G X1 0 CMOSN W={WEVAL_P} L={L}
++ AS={2.5*L*WEVAL_P} AD={2.5*L*WEVAL_P}
++ PS={5*L+2*WEVAL_P} PD={5*L+2*WEVAL_P}
+M1C X1 C0 N1 0 CMOSN W={WEVAL_P} L={L}
++ AS={2.5*L*WEVAL_P} AD={2.5*L*WEVAL_P}
++ PS={5*L+2*WEVAL_P} PD={5*L+2*WEVAL_P}
+
+MF1 N1 clk 0 0 CMOSN W={WFOOT} L={L}
++ AS={2.5*L*WFOOT} AD={2.5*L*WFOOT}
++ PS={5*L+2*WFOOT} PD={5*L+2*WFOOT}
+
+MPO1 C1 D1 vdd vdd CMOSP W={WP_OUT} L={L}
++ AS={2.5*L*WP_OUT} AD={2.5*L*WP_OUT}
++ PS={5*L+2*WP_OUT} PD={5*L+2*WP_OUT}
+MNO1 C1 D1 0 0 CMOSN W={WN_OUT} L={L}
++ AS={2.5*L*WN_OUT} AD={2.5*L*WN_OUT}
++ PS={5*L+2*WN_OUT} PD={5*L+2*WN_OUT}
+
+MPRE2 D2 clk vdd vdd CMOSP W={WPRE} L={L}
++ AS={2.5*L*WPRE} AD={2.5*L*WPRE}
++ PS={5*L+2*WPRE} PD={5*L+2*WPRE}
+M2G D2 G2G N2 0 CMOSN W={WEVAL_G} L={L}
++ AS={2.5*L*WEVAL_G} AD={2.5*L*WEVAL_G}
++ PS={5*L+2*WEVAL_G} PD={5*L+2*WEVAL_G}
+M2P D2 P2G X2 0 CMOSN W={WEVAL_P} L={L}
++ AS={2.5*L*WEVAL_P} AD={2.5*L*WEVAL_P}
++ PS={5*L+2*WEVAL_P} PD={5*L+2*WEVAL_P}
+M2C X2 C0 N2 0 CMOSN W={WEVAL_P} L={L}
++ AS={2.5*L*WEVAL_P} AD={2.5*L*WEVAL_P}
++ PS={5*L+2*WEVAL_P} PD={5*L+2*WEVAL_P}
+MF2 N2 clk 0 0 CMOSN W={WFOOT} L={L}
++ AS={2.5*L*WFOOT} AD={2.5*L*WFOOT}
++ PS={5*L+2*WFOOT} PD={5*L+2*WFOOT}
+MPO2 C2 D2 vdd vdd CMOSP W={WP_OUT} L={L}
++ AS={2.5*L*WP_OUT} AD={2.5*L*WP_OUT}
++ PS={5*L+2*WP_OUT} PD={5*L+2*WP_OUT}
+MNO2 C2 D2 0 0 CMOSN W={WN_OUT} L={L}
++ AS={2.5*L*WN_OUT} AD={2.5*L*WN_OUT}
++ PS={5*L+2*WN_OUT} PD={5*L+2*WN_OUT}
+
+MPRE3 D3 clk vdd vdd CMOSP W={WPRE} L={L}
++ AS={2.5*L*WPRE} AD={2.5*L*WPRE}
++ PS={5*L+2*WPRE} PD={5*L+2*WPRE}
+M3G D3 G3G N3 0 CMOSN W={WEVAL_G} L={L}
++ AS={2.5*L*WEVAL_G} AD={2.5*L*WEVAL_G}
++ PS={5*L+2*WEVAL_G} PD={5*L+2*WEVAL_G}
+M3P D3 P3G X3 0 CMOSN W={WEVAL_P} L={L}
++ AS={2.5*L*WEVAL_P} AD={2.5*L*WEVAL_P}
++ PS={5*L+2*WEVAL_P} PD={5*L+2*WEVAL_P}
+M3C X3 C0 N3 0 CMOSN W={WEVAL_P} L={L}
++ AS={2.5*L*WEVAL_P} AD={2.5*L*WEVAL_P}
++ PS={5*L+2*WEVAL_P} PD={5*L+2*WEVAL_P}
+MF3 N3 clk 0 0 CMOSN W={WFOOT} L={L}
++ AS={2.5*L*WFOOT} AD={2.5*L*WFOOT}
++ PS={5*L+2*WFOOT} PD={5*L+2*WFOOT}
+MPO3 C3 D3 vdd vdd CMOSP W={WP_OUT} L={L}
++ AS={2.5*L*WP_OUT} AD={2.5*L*WP_OUT}
++ PS={5*L+2*WP_OUT} PD={5*L+2*WP_OUT}
+MNO3 C3 D3 0 0 CMOSN W={WN_OUT} L={L}
++ AS={2.5*L*WN_OUT} AD={2.5*L*WN_OUT}
++ PS={5*L+2*WN_OUT} PD={5*L+2*WN_OUT}
+
+MPRE4 D4 clk vdd vdd CMOSP W={WPRE} L={L}
++ AS={2.5*L*WPRE} AD={2.5*L*WPRE}
++ PS={5*L+2*WPRE} PD={5*L+2*WPRE}
+M4G D4 G4G N4 0 CMOSN W={WEVAL_G} L={L}
++ AS={2.5*L*WEVAL_G} AD={2.5*L*WEVAL_G}
++ PS={5*L+2*WEVAL_G} PD={5*L+2*WEVAL_G}
+M4P D4 P4G X4 0 CMOSN W={WEVAL_P} L={L}
++ AS={2.5*L*WEVAL_P} AD={2.5*L*WEVAL_P}
++ PS={5*L+2*WEVAL_P} PD={5*L+2*WEVAL_P}
+M4C X4 C0 N4 0 CMOSN W={WEVAL_P} L={L}
++ AS={2.5*L*WEVAL_P} AD={2.5*L*WEVAL_P}
++ PS={5*L+2*WEVAL_P} PD={5*L+2*WEVAL_P}
+MF4 N4 clk 0 0 CMOSN W={WFOOT} L={L}
++ AS={2.5*L*WFOOT} AD={2.5*L*WFOOT}
++ PS={5*L+2*WFOOT} PD={5*L+2*WFOOT}
+MPO4 C4 D4 vdd vdd CMOSP W={WP_OUT} L={L}
++ AS={2.5*L*WP_OUT} AD={2.5*L*WP_OUT}
++ PS={5*L+2*WP_OUT} PD={5*L+2*WP_OUT}
+MNO4 C4 D4 0 0 CMOSN W={WN_OUT} L={L}
++ AS={2.5*L*WN_OUT} AD={2.5*L*WN_OUT}
++ PS={5*L+2*WN_OUT} PD={5*L+2*WN_OUT}
+
+CC1 C1 0 10f
+CC2 C2 0 10f
+CC3 C3 0 10f
+CC4 C4 0 10f
+
+.tran 5p 100n
+
+.control
+run
+set hcopypscolor=1
+set color0=white
+set color1=black
+
+set curplottitle = "Neha Ravula 2025102085"
+plot v(clk) v(C0) v(D4) v(C1) v(C2) v(C3) v(C4)
+
+meas tran t_c1_eval TRIG v(C0) VAL=0.9 RISE=1
++ TARG v(C1) VAL=0.9 RISE=1
+meas tran t_c2_eval TRIG v(C0) VAL=0.9 RISE=1
++ TARG v(C2) VAL=0.9 RISE=1
+meas tran t_c3_eval TRIG v(C0) VAL=0.9 RISE=1
++ TARG v(C3) VAL=0.9 RISE=1
+meas tran t_c4_eval TRIG v(C0) VAL=0.9 RISE=1
++ TARG v(C4) VAL=0.9 RISE=1
+
+meas tran t_c1_pre TRIG v(clk) VAL=0.9 FALL=1
++ TARG v(C1) VAL=0.9 FALL=1
+meas tran t_c2_pre TRIG v(clk) VAL=0.9 FALL=1
++ TARG v(C2) VAL=0.9 FALL=1
+meas tran t_c3_pre TRIG v(clk) VAL=0.9 FALL=1
++ TARG v(C3) VAL=0.9 FALL=1
+meas tran t_c4_pre TRIG v(clk) VAL=0.9 FALL=1
++ TARG v(C4) VAL=0.9 FALL=1
+
+let isupply=-i(VDD)
+meas tran avg_current AVG isupply FROM=5n TO=100n
+let pwr=v(vdd)*isupply
+meas tran avg_power AVG pwr FROM=5n TO=100n
+
+print t_c1_eval t_c2_eval t_c3_eval t_c4_eval
+print t_c1_pre t_c2_pre t_c3_pre t_c4_pre
+print avg_current avg_power
+.endc
+.end

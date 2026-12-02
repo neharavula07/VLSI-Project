@@ -1,0 +1,171 @@
+.include TSMC_180nm.txt
+.temp 27
+.param L=0.18u
+.param VDD_VAL=1.8
+
+.subckt TSPC D CLK Q VP
+MP1 A  D   VP VP CMOSP W=3.6u L={L} AS={2.5*L*3.6u} AD={2.5*L*3.6u} PS={5*L+2*3.6u} PD={5*L+2*3.6u}
+MP2 X  CLK A  VP CMOSP W=3.6u L={L} AS={2.5*L*3.6u} AD={2.5*L*3.6u} PS={5*L+2*3.6u} PD={5*L+2*3.6u}
+MN1 X  D   0  0  CMOSN W=1.8u L={L} AS={2.5*L*1.8u} AD={2.5*L*1.8u} PS={5*L+2*1.8u} PD={5*L+2*1.8u}
+MP3 Y  CLK VP VP CMOSP W=1.8u L={L} AS={2.5*L*1.8u} AD={2.5*L*1.8u} PS={5*L+2*1.8u} PD={5*L+2*1.8u}
+MN2 Y  X   B  0  CMOSN W=3.6u L={L} AS={2.5*L*3.6u} AD={2.5*L*3.6u} PS={5*L+2*3.6u} PD={5*L+2*3.6u}
+MN3 B  CLK 0  0  CMOSN W=3.6u L={L} AS={2.5*L*3.6u} AD={2.5*L*3.6u} PS={5*L+2*3.6u} PD={5*L+2*3.6u}
+MP4 QB Y   VP VP CMOSP W=3.6u L={L} AS={2.5*L*3.6u} AD={2.5*L*3.6u} PS={5*L+2*3.6u} PD={5*L+2*3.6u}
+MN4 QB CLK C  0  CMOSN W=3.6u L={L} AS={2.5*L*3.6u} AD={2.5*L*3.6u} PS={5*L+2*3.6u} PD={5*L+2*3.6u}
+MN5 C  Y   0  0  CMOSN W=3.6u L={L} AS={2.5*L*3.6u} AD={2.5*L*3.6u} PS={5*L+2*3.6u} PD={5*L+2*3.6u}
+MP5 Q  QB  VP VP CMOSP W=7.2u L={L} AS={2.5*L*7.2u} AD={2.5*L*7.2u} PS={5*L+2*7.2u} PD={5*L+2*7.2u}
+MN6 Q  QB  0  0  CMOSN W=3.6u L={L} AS={2.5*L*3.6u} AD={2.5*L*3.6u} PS={5*L+2*3.6u} PD={5*L+2*3.6u}
+.ends TSPC
+
+VDD vdd 0 DC {VDD_VAL}
+
+VCLK clk 0 PULSE(0 1.8 1.95n 100p 100p 0.9n 2n)
+
+VD1 d1 0 PWL(0 0 3.5n 0 3.6n 1.8 5.5n 1.8 5.6n 0 7.5n 0 7.6n 1.8 11.5n 1.8 11.6n 0)
+XFF1 d1 clk q1 vdd TSPC
+
+.param tsu=500p
+.param th=500p
+VD2 d2 0 PWL(0 1.8 {6n-tsu-50p} 1.8 {6n-tsu+50p} 0 {6n+th-50p} 0 {6n+th+50p} 1.8)
+XFF2 d2 clk q2 vdd TSPC
+
+MLN1 0   q1 0   0   CMOSN W=10.8u L={L} AS={2.5*L*10.8u} AD={2.5*L*10.8u} PS={5*L+2*10.8u} PD={5*L+2*10.8u}
+MLP1 vdd q1 vdd vdd CMOSP W=17.1u L={L} AS={2.5*L*17.1u} AD={2.5*L*17.1u} PS={5*L+2*17.1u} PD={5*L+2*17.1u}
+MLN2 0   q2 0   0   CMOSN W=10.8u L={L} AS={2.5*L*10.8u} AD={2.5*L*10.8u} PS={5*L+2*10.8u} PD={5*L+2*10.8u}
+MLP2 vdd q2 vdd vdd CMOSP W=17.1u L={L} AS={2.5*L*17.1u} AD={2.5*L*17.1u} PS={5*L+2*17.1u} PD={5*L+2*17.1u}
+
+.options noinit
+.tran 1p 10n
+
+.control
+set hcopypscolor = 1
+set color0 = white
+set color1 = black
+run
+
+set curplottitle = "Neha-Ravula-2025102085-TSPC-function"
+plot v(clk) v(d1)+2 v(q1)+4
+
+meas tran tcq_lh TRIG v(clk) VAL=0.9 TD=3n RISE=1 TARG v(q1) VAL=0.9 TD=3n RISE=1
+meas tran tcq_hl TRIG v(clk) VAL=0.9 TD=5n RISE=1 TARG v(q1) VAL=0.9 TD=5n FALL=1
+let tcq = (tcq_lh + tcq_hl)/2
+print tcq_lh tcq_hl tcq
+
+let pwr = -v(vdd)*i(VDD)
+meas tran avg_power AVG pwr FROM=2n TO=10n
+
+meas tran tcq_ref TRIG v(clk) VAL=0.9 TD=5.5n RISE=1 TARG v(q2) VAL=0.9 TD=5.5n FALL=1
+let tcq_lim = 1.1*tcq_ref
+print tcq_ref tcq_lim
+set lim = $&tcq_lim
+set s_tcq = $&tcq
+set s_lh = $&tcq_lh
+set s_hl = $&tcq_hl
+
+echo
+echo "================ SETUP sweep (th = 500p) ================"
+set tsu_pass = none
+set tsu_fail = none
+set tsu_np = 0
+set tsu_nf = 0
+foreach t 300p 250p 200p 180p 160p 150p 140p 120p 100p 80p 60p 40p 20p 0
+  alterparam tsu = $t
+  reset
+  run
+  meas tran q2_end FIND v(q2) AT=7.9n
+  if q2_end < 0.9
+
+    meas tran tcq2 TRIG v(clk) VAL=0.9 TD=5.5n RISE=1 TARG v(q2) VAL=0.9 TD=5.5n FALL=1
+    if tcq2 <= $lim
+      echo "tsu = $t : PASS   tcq2 = $&tcq2"
+      set tsu_pass = $t
+      set tsu_np = 1
+    else
+      echo "tsu = $t : SLOW (>10% tcq push-out)   tcq2 = $&tcq2"
+      if $tsu_nf = 0
+        set tsu_fail = $t
+        set tsu_nf = 1
+      end
+    end
+  else
+    echo "tsu = $t : FAIL (0 not captured)"
+    if $tsu_nf = 0
+      set tsu_fail = $t
+      set tsu_nf = 1
+    end
+  end
+end
+
+echo
+echo "================ HOLD sweep (tsu = 500p) ================"
+set th_pass = none
+set th_fail = none
+set th_np = 0
+set th_nf = 0
+alterparam tsu = 500p
+foreach t 200p 150p 120p 100p 90p 80p 70p 60p 50p 40p 20p 0 -20p -50p
+  alterparam th = $t
+  reset
+  run
+  meas tran q2_end FIND v(q2) AT=7.9n
+  if q2_end < 0.9
+    meas tran tcq2 TRIG v(clk) VAL=0.9 TD=5.5n RISE=1 TARG v(q2) VAL=0.9 TD=5.5n FALL=1
+    if tcq2 <= $lim
+      echo "th = $t : PASS   tcq2 = $&tcq2"
+      set th_pass = $t
+      set th_np = 1
+    else
+      echo "th = $t : SLOW (>10% tcq push-out)   tcq2 = $&tcq2"
+      if $th_nf = 0
+        set th_fail = $t
+        set th_nf = 1
+      end
+    end
+  else
+    echo "th = $t : FAIL (Q2 corrupted)"
+    if $th_nf = 0
+      set th_fail = $t
+      set th_nf = 1
+    end
+  end
+end
+
+echo
+echo "================ RESULT ================"
+echo "clock-to-Q (avg)  = $s_tcq   (lh = $s_lh, hl = $s_hl)"
+echo "setup time        = $tsu_pass   (first failing tsu = $tsu_fail)"
+echo "hold time         = $th_pass    (first failing th  = $th_fail)"
+
+alterparam th = 500p
+if $tsu_np = 1
+  alterparam tsu = $tsu_pass
+  reset
+  run
+  set curplottitle = "Neha-Ravula-2025102085-TSPC-setup-PASS-tsu=$tsu_pass"
+  plot v(clk) v(d2)+2 v(q2)+4
+end
+if $tsu_nf = 1
+  alterparam tsu = $tsu_fail
+  reset
+  run
+  set curplottitle = "Neha-Ravula-2025102085-TSPC-setup-FAIL-tsu=$tsu_fail"
+  plot v(clk) v(d2)+2 v(q2)+4
+end
+
+alterparam tsu = 500p
+if $th_np = 1
+  alterparam th = $th_pass
+  reset
+  run
+  set curplottitle = "Neha-Ravula-2025102085-TSPC-hold-PASS-th=$th_pass"
+  plot v(clk) v(d2)+2 v(q2)+4
+end
+if $th_nf = 1
+  alterparam th = $th_fail
+  reset
+  run
+  set curplottitle = "Neha-Ravula-2025102085-TSPC-hold-FAIL-th=$th_fail"
+  plot v(clk) v(d2)+2 v(q2)+4
+end
+.endc
+.end

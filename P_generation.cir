@@ -1,0 +1,96 @@
+.include TSMC_180nm.txt
+.temp 27
+
+.param L=0.18u
+.param VDD_VAL=1.8
+
+.param Wn_inv=1.8u
+.param Wp_inv=3.6u
+
+.param Wn_stack=4.5u
+.param Wp_stack=9u
+
+VDD vdd 0 DC {VDD_VAL}
+
+VA A 0 PULSE(0 1.8 20n 100p 100p 20n 40n)
+VB B 0 PULSE(0 1.8 10n 100p 100p 20n 40n)
+
+MP1 Abar A vdd vdd CMOSP W={Wp_inv} L={L}
++ AS={2.5*L*Wp_inv} AD={2.5*L*Wp_inv}
++ PS={5*L+2*Wp_inv} PD={5*L+2*Wp_inv}
+
+MN1 Abar A 0 0 CMOSN W={Wn_inv} L={L}
++ AS={2.5*L*Wn_inv} AD={2.5*L*Wn_inv}
++ PS={5*L+2*Wn_inv} PD={5*L+2*Wn_inv}
+
+MP2 Bbar B vdd vdd CMOSP W={Wp_inv} L={L}
++ AS={2.5*L*Wp_inv} AD={2.5*L*Wp_inv}
++ PS={5*L+2*Wp_inv} PD={5*L+2*Wp_inv}
+
+MN2 Bbar B 0 0 CMOSN W={Wn_inv} L={L}
++ AS={2.5*L*Wn_inv} AD={2.5*L*Wn_inv}
++ PS={5*L+2*Wn_inv} PD={5*L+2*Wn_inv}
+
+MP3 P Abar Np1 vdd CMOSP W={Wp_stack} L={L}
++ AS={2.5*L*Wp_stack} AD={2.5*L*Wp_stack}
++ PS={5*L+2*Wp_stack} PD={5*L+2*Wp_stack}
+
+MP4 Np1 B vdd vdd CMOSP W={Wp_stack} L={L}
++ AS={2.5*L*Wp_stack} AD={2.5*L*Wp_stack}
++ PS={5*L+2*Wp_stack} PD={5*L+2*Wp_stack}
+
+MP5 P A Np2 vdd CMOSP W={Wp_stack} L={L}
++ AS={2.5*L*Wp_stack} AD={2.5*L*Wp_stack}
++ PS={5*L+2*Wp_stack} PD={5*L+2*Wp_stack}
+
+MP6 Np2 Bbar vdd vdd CMOSP W={Wp_stack} L={L}
++ AS={2.5*L*Wp_stack} AD={2.5*L*Wp_stack}
++ PS={5*L+2*Wp_stack} PD={5*L+2*Wp_stack}
+
+MN3 P A Nn1 0 CMOSN W={Wn_stack} L={L}
++ AS={2.5*L*Wn_stack} AD={2.5*L*Wn_stack}
++ PS={5*L+2*Wn_stack} PD={5*L+2*Wn_stack}
+
+MN4 Nn1 B 0 0 CMOSN W={Wn_stack} L={L}
++ AS={2.5*L*Wn_stack} AD={2.5*L*Wn_stack}
++ PS={5*L+2*Wn_stack} PD={5*L+2*Wn_stack}
+
+MN5 P Abar Nn2 0 CMOSN W={Wn_stack} L={L}
++ AS={2.5*L*Wn_stack} AD={2.5*L*Wn_stack}
++ PS={5*L+2*Wn_stack} PD={5*L+2*Wn_stack}
+
+MN6 Nn2 Bbar 0 0 CMOSN W={Wn_stack} L={L}
++ AS={2.5*L*Wn_stack} AD={2.5*L*Wn_stack}
++ PS={5*L+2*Wn_stack} PD={5*L+2*Wn_stack}
+
+CLOAD P 0 10f
+
+.tran 10p 100n
+
+.control
+run
+
+set hcopypscolor=1
+set color0=white
+set color1=black
+
+set curplottitle = "Neha Ravula 2025102085"
+plot V(A) V(B) V(P)
+
+meas tran tplh_B TRIG V(B) VAL=0.9 RISE=1
++ TARG V(P) VAL=0.9 RISE=1
+
+meas tran tphl_A TRIG V(A) VAL=0.9 RISE=1
++ TARG V(P) VAL=0.9 FALL=1
+
+let avg_delay=(tplh_B+tphl_A)/2
+print avg_delay
+
+let isupply=-i(VDD)
+meas tran avg_current AVG isupply FROM=5n TO=100n
+
+let pwr=v(vdd)*isupply
+meas tran avg_power AVG pwr FROM=5n TO=100n
+
+.endc
+.end

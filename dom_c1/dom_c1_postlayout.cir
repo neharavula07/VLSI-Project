@@ -1,0 +1,103 @@
+* =====================================================================
+* dom_c1_postlayout.cir  -  PRE-LAYOUT vs POST-LAYOUT  (domino carry gate C1 with keeper)
+* TSMC 180nm | VDD = 1.8 V | L = 0.18 um | 27 C
+*   X..S : schematic netlist          (supply VDDS -> power of schematic)
+*   X..L : netlist extracted by MAGIC from dom_c1.mag (ext2spice, with
+*          parasitic capacitances; nfet/pfet renamed CMOSN/CMOSP)
+*                                       (supply VDDL -> power of layout)
+* Both get the same stimulus and the same load, so every measurement is
+* printed for both and the % change is reported.
+* =====================================================================
+.include TSMC_180nm.txt
+.temp 27
+.options noinit
+
+*---------------- pre-layout (schematic) ----------------
+.subckt dom_c1_sch P0 G0 C0 CKD C1 VDD GND
+MPRE D CKD VDD VDD CMOSP W=4.5u L=0.18u AS=2.025p AD=2.025p PS=9.9u PD=9.9u
+ME1 D G0 N GND CMOSN W=4.5u L=0.18u AS=2.025p AD=2.025p PS=9.9u PD=9.9u
+ME2 D P0 X2_0 GND CMOSN W=4.5u L=0.18u AS=2.025p AD=2.025p PS=9.9u PD=9.9u
+ME3 X2_0 C0 N GND CMOSN W=4.5u L=0.18u AS=2.025p AD=2.025p PS=9.9u PD=9.9u
+MF N CKD GND GND CMOSN W=4.5u L=0.18u AS=2.025p AD=2.025p PS=9.9u PD=9.9u
+MPO C1 D VDD VDD CMOSP W=4.5u L=0.18u AS=2.025p AD=2.025p PS=9.9u PD=9.9u
+MNO C1 D GND GND CMOSN W=2.25u L=0.18u AS=1.012p AD=1.012p PS=5.4u PD=5.4u
+MPK D C1 VDD VDD CMOSP W=0.27u L=0.36u AS=0.2187p AD=0.2187p PS=1.44u PD=1.44u
+.ends
+
+*---------------- post-layout (extracted from dom_c1.mag) ----------------
+
+.subckt dom_c1_lay P0 G0 C0 CKD C1 VDD GND
+M1000 D G0 a_7_10# GND CMOSN w=4.5u l=0.18u
++  ad=4.05p pd=19.8u as=8.505p ps=30.78u
+M1001 a_94_93# C0 a_7_10# GND CMOSN w=4.5u l=0.18u
++  ad=1.62p pd=9.72u as=0p ps=0u
+M1002 VDD D C1 VDD CMOSP w=4.5u l=0.18u
++  ad=2.5839p pd=11.7u as=2.025p ps=9.9u
+M1003 D P0 a_94_93# GND CMOSN w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1004 VDD C1 D VDD CMOSP w=0.27u l=0.36u
++  ad=0p pd=0u as=2.1789p ps=11.52u
+M1005 D CKD VDD VDD CMOSP w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1006 a_7_10# CKD GND GND CMOSN w=4.5u l=0.18u
++  ad=0p pd=0u as=3.0375p ps=15.3u
+M1007 GND D C1 GND CMOSN w=2.25u l=0.18u
++  ad=0p pd=0u as=1.0125p ps=5.4u
+C0 G0 a_7_10# 0.28fF
+C1 P0 a_7_10# 0.04fF
+C2 P0 C0 0.03fF
+C3 VDD CKD 1.84fF
+C4 D GND 1.08fF
+C5 D CKD 0.08fF
+C6 D VDD 0.71fF
+C7 C1 GND 0.72fF
+C8 GND a_7_10# 2.26fF
+C9 CKD a_7_10# 0.14fF
+C10 GND C0 0.23fF
+C11 G0 GND 0.25fF
+C12 GND P0 0.24fF
+C13 C1 VDD 0.69fF
+C14 D C1 0.25fF
+C15 D P0 0.01fF
+C16 GND CKD 1.55fF
+C17 a_7_10# C0 0.18fF
+C18 P0 0 0.00fF
+C19 VDD 0 0.02fF
+.ends
+
+VDDS vdds 0 DC 1.8
+VDDL vddl 0 DC 1.8
+* critical-path condition: all P = 1, all G = 0, C0 rises during evaluation
+VPP pp 0 DC 1.8
+VCKD ckd 0 PULSE(0 1.8 10n 100p 100p 10n 20n)
+VC0 c0 0 PULSE(0 1.8 10.2n 100p 100p 10n 20n)
+XS pp 0 c0 ckd c1s vdds 0 dom_c1_sch
+XL pp 0 c0 ckd c1l vddl 0 dom_c1_lay
+CLS c1s 0 10f
+CLL c1l 0 10f
+.tran 10p 100n
+.control
+run
+set hcopypscolor = 1
+set color0 = white
+set color1 = black
+set curplottitle = "Neha-Ravula-2025102085-Q1-part5-domino-C1-pre-vs-post"
+plot v(ckd) v(c0)+2 v(c1s)+4 v(c1l)+4
+meas tran teval_sch TRIG v(c0) VAL=0.9 RISE=1 TARG v(c1s) VAL=0.9 RISE=1
+meas tran teval_lay TRIG v(c0) VAL=0.9 RISE=1 TARG v(c1l) VAL=0.9 RISE=1
+meas tran tpre_sch TRIG v(ckd) VAL=0.9 FALL=1 TARG v(c1s) VAL=0.9 FALL=1
+meas tran tpre_lay TRIG v(ckd) VAL=0.9 FALL=1 TARG v(c1l) VAL=0.9 FALL=1
+let pws = -v(vdds)*i(VDDS)
+let pwl = -v(vddl)*i(VDDL)
+meas tran pavg_sch AVG pws FROM=5n TO=100n
+meas tran pavg_lay AVG pwl FROM=5n TO=100n
+let d_teval = 100*(teval_lay - teval_sch)/teval_sch
+let d_tpre = 100*(tpre_lay - tpre_sch)/tpre_sch
+let d_pavg = 100*(pavg_lay - pavg_sch)/pavg_sch
+echo
+echo "================ PRE vs POST LAYOUT ================"
+print teval_sch teval_lay d_teval
+print tpre_sch tpre_lay d_tpre
+print pavg_sch pavg_lay d_pavg
+.endc
+.end

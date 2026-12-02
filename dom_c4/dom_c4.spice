@@ -1,0 +1,81 @@
+* NGSPICE file created from dom_c4.ext - technology: scmos
+
+.subckt dom_c4 P0 P1 P2 P3 G0 G1 G2 G3 C0 CKD C4 VDD GND
+M1000 D G3 a_7_10# GND nfet w=4.5u l=0.18u
++  ad=10.125p pd=49.5u as=36.45p ps=70.2u
+M1001 GND D C4 GND nfet w=2.25u l=0.18u
++  ad=3.0375p pd=15.3u as=1.0125p ps=5.4u
+M1002 D P3 a_94_111# GND nfet w=4.5u l=0.18u
++  ad=0p pd=0u as=1.62p ps=9.72u
+M1003 VDD D C4 VDD pfet w=4.5u l=0.18u
++  ad=2.5839p pd=11.7u as=2.025p ps=9.9u
+M1004 a_94_111# G2 a_7_10# GND nfet w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1005 VDD C4 D VDD pfet w=0.27u l=0.36u
++  ad=0p pd=0u as=2.1789p ps=11.52u
+M1006 a_158_105# G1 a_7_10# GND nfet w=4.5u l=0.18u
++  ad=1.62p pd=9.72u as=0p ps=0u
+M1007 D CKD VDD VDD pfet w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1008 D P3 a_158_111# GND nfet w=4.5u l=0.18u
++  ad=0p pd=0u as=1.62p ps=9.72u
+M1009 a_158_111# P2 a_158_105# GND nfet w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1010 a_222_105# P1 a_222_99# GND nfet w=4.5u l=0.18u
++  ad=1.62p pd=9.72u as=1.62p ps=9.72u
+M1011 a_7_10# CKD GND GND nfet w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1012 D P3 a_222_111# GND nfet w=4.5u l=0.18u
++  ad=0p pd=0u as=1.62p ps=9.72u
+M1013 a_222_99# G0 a_7_10# GND nfet w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1014 a_286_93# C0 a_7_10# GND nfet w=4.5u l=0.18u
++  ad=1.62p pd=9.72u as=0p ps=0u
+M1015 a_222_111# P2 a_222_105# GND nfet w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1016 a_286_105# P1 a_286_99# GND nfet w=4.5u l=0.18u
++  ad=1.62p pd=9.72u as=1.62p ps=9.72u
+M1017 D P3 a_286_111# GND nfet w=4.5u l=0.18u
++  ad=0p pd=0u as=1.62p ps=9.72u
+M1018 a_286_99# P0 a_286_93# GND nfet w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+M1019 a_286_111# P2 a_286_105# GND nfet w=4.5u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 a_7_10# G3 0.28fF
+C1 D GND 1.47fF
+C2 P1 GND 0.46fF
+C3 G1 GND 0.27fF
+C4 a_7_10# G2 0.18fF
+C5 G0 GND 0.25fF
+C6 P0 P3 0.08fF
+C7 C0 GND 0.23fF
+C8 P0 GND 0.41fF
+C9 a_7_10# P3 0.04fF
+C10 G0 P1 0.03fF
+C11 D VDD 0.71fF
+C12 a_7_10# GND 4.43fF
+C13 GND C4 0.72fF
+C14 P3 P2 0.68fF
+C15 P0 P1 0.55fF
+C16 GND P2 0.50fF
+C17 D C4 0.25fF
+C18 G1 a_7_10# 0.18fF
+C19 CKD GND 1.75fF
+C20 GND G3 0.31fF
+C21 P1 P2 0.61fF
+C22 G0 a_7_10# 0.18fF
+C23 P0 C0 0.03fF
+C24 VDD C4 0.69fF
+C25 G1 P2 0.03fF
+C26 P3 G2 0.03fF
+C27 D CKD 0.08fF
+C28 C0 a_7_10# 0.18fF
+C29 GND G2 0.29fF
+C30 P0 P2 0.08fF
+C31 P3 GND 0.55fF
+C32 VDD CKD 1.84fF
+C33 D P3 0.01fF
+C34 a_7_10# CKD 0.14fF
+C35 P1 P3 0.08fF
+C36 VDD 0 0.02fF
+.ends

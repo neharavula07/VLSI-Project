@@ -1,0 +1,290 @@
+
+.include TSMC_180nm.txt
+.temp 27
+
+.param VDD_VAL=1.8
+.param L=0.18u
+
+.param Wpre=4.5u
+.param Weval=4.5u
+.param Wfooter=4.5u
+
+.param Wkeeper=0.27u
+.param Lkeeper=0.36u
+
+.param Wn_inv=2.25u
+.param Wp_inv=4.5u
+
+VDD vdd 0 DC {VDD_VAL}
+
+VP0 P0 0 DC 1.8
+VP1 P1 0 DC 1.8
+VP2 P2 0 DC 1.8
+VP3 P3 0 DC 1.8
+
+VG0 G0 0 DC 0
+VG1 G1 0 DC 0
+VG2 G2 0 DC 0
+VG3 G3 0 DC 0
+
+VCLK clk 0 PULSE(0 1.8 10n 100p 100p 10n 20n)
+
+VC0 C0 0 PULSE(0 1.8 10.2n 100p 100p 10n 20n)
+
+MPRE1 D1 clk vdd vdd CMOSP W={Wpre} L={L}
++ AS={2.5*L*Wpre} AD={2.5*L*Wpre}
++ PS={5*L+2*Wpre} PD={5*L+2*Wpre}
+
+M11 D1 G0 N1 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M12 D1 P0 X12 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M13 X12 C0 N1 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+MF1 N1 clk 0 0 CMOSN W={Wfooter} L={L}
++ AS={2.5*L*Wfooter} AD={2.5*L*Wfooter}
++ PS={5*L+2*Wfooter} PD={5*L+2*Wfooter}
+
+MPO1 C1 D1 vdd vdd CMOSP W={Wp_inv} L={L}
++ AS={2.5*L*Wp_inv} AD={2.5*L*Wp_inv}
++ PS={5*L+2*Wp_inv} PD={5*L+2*Wp_inv}
+
+MNO1 C1 D1 0 0 CMOSN W={Wn_inv} L={L}
++ AS={2.5*L*Wn_inv} AD={2.5*L*Wn_inv}
++ PS={5*L+2*Wn_inv} PD={5*L+2*Wn_inv}
+
+MPK1 D1 C1 vdd vdd CMOSP W={Wkeeper} L={Lkeeper}
++ AS={2.5*L*Wkeeper} AD={2.5*L*Wkeeper}
++ PS={5*L+2*Wkeeper} PD={5*L+2*Wkeeper}
+
+MPRE2 D2 clk vdd vdd CMOSP W={Wpre} L={L}
++ AS={2.5*L*Wpre} AD={2.5*L*Wpre}
++ PS={5*L+2*Wpre} PD={5*L+2*Wpre}
+
+M21 D2 G1 N2 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M22 D2 P1 X21 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M23 X21 G0 N2 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M24 D2 P1 X22 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M25 X22 P0 X23 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M26 X23 C0 N2 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+MF2 N2 clk 0 0 CMOSN W={Wfooter} L={L}
++ AS={2.5*L*Wfooter} AD={2.5*L*Wfooter}
++ PS={5*L+2*Wfooter} PD={5*L+2*Wfooter}
+
+MPO2 C2 D2 vdd vdd CMOSP W={Wp_inv} L={L}
++ AS={2.5*L*Wp_inv} AD={2.5*L*Wp_inv}
++ PS={5*L+2*Wp_inv} PD={5*L+2*Wp_inv}
+
+MNO2 C2 D2 0 0 CMOSN W={Wn_inv} L={L}
++ AS={2.5*L*Wn_inv} AD={2.5*L*Wn_inv}
++ PS={5*L+2*Wn_inv} PD={5*L+2*Wn_inv}
+
+MPK2 D2 C2 vdd vdd CMOSP W={Wkeeper} L={Lkeeper}
++ AS={2.5*L*Wkeeper} AD={2.5*L*Wkeeper}
++ PS={5*L+2*Wkeeper} PD={5*L+2*Wkeeper}
+
+MPRE3 D3 clk vdd vdd CMOSP W={Wpre} L={L}
++ AS={2.5*L*Wpre} AD={2.5*L*Wpre}
++ PS={5*L+2*Wpre} PD={5*L+2*Wpre}
+
+M31 D3 G2 N3 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M32 D3 P2 X31 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M33 X31 G1 N3 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M34 D3 P2 X32 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M35 X32 P1 X33 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M36 X33 G0 N3 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M37 D3 P2 X34 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M38 X34 P1 X35 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M39 X35 P0 X36 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M310 X36 C0 N3 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+MF3 N3 clk 0 0 CMOSN W={Wfooter} L={L}
++ AS={2.5*L*Wfooter} AD={2.5*L*Wfooter}
++ PS={5*L+2*Wfooter} PD={5*L+2*Wfooter}
+
+MPO3 C3 D3 vdd vdd CMOSP W={Wp_inv} L={L}
++ AS={2.5*L*Wp_inv} AD={2.5*L*Wp_inv}
++ PS={5*L+2*Wp_inv} PD={5*L+2*Wp_inv}
+
+MNO3 C3 D3 0 0 CMOSN W={Wn_inv} L={L}
++ AS={2.5*L*Wn_inv} AD={2.5*L*Wn_inv}
++ PS={5*L+2*Wn_inv} PD={5*L+2*Wn_inv}
+
+MPK3 D3 C3 vdd vdd CMOSP W={Wkeeper} L={Lkeeper}
++ AS={2.5*L*Wkeeper} AD={2.5*L*Wkeeper}
++ PS={5*L+2*Wkeeper} PD={5*L+2*Wkeeper}
+
+MPRE4 D4 clk vdd vdd CMOSP W={Wpre} L={L}
++ AS={2.5*L*Wpre} AD={2.5*L*Wpre}
++ PS={5*L+2*Wpre} PD={5*L+2*Wpre}
+
+M41 D4 G3 N4 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M42 D4 P3 X41 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M43 X41 G2 N4 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M44 D4 P3 X42 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M45 X42 P2 X43 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M46 X43 G1 N4 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M47 D4 P3 X44 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M48 X44 P2 X45 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M49 X45 P1 X46 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M410 X46 G0 N4 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M411 D4 P3 X47 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M412 X47 P2 X48 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M413 X48 P1 X49 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M414 X49 P0 X410 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+M415 X410 C0 N4 0 CMOSN W={Weval} L={L}
++ AS={2.5*L*Weval} AD={2.5*L*Weval}
++ PS={5*L+2*Weval} PD={5*L+2*Weval}
+
+MF4 N4 clk 0 0 CMOSN W={Wfooter} L={L}
++ AS={2.5*L*Wfooter} AD={2.5*L*Wfooter}
++ PS={5*L+2*Wfooter} PD={5*L+2*Wfooter}
+
+MPO4 C4 D4 vdd vdd CMOSP W={Wp_inv} L={L}
++ AS={2.5*L*Wp_inv} AD={2.5*L*Wp_inv}
++ PS={5*L+2*Wp_inv} PD={5*L+2*Wp_inv}
+
+MNO4 C4 D4 0 0 CMOSN W={Wn_inv} L={L}
++ AS={2.5*L*Wn_inv} AD={2.5*L*Wn_inv}
++ PS={5*L+2*Wn_inv} PD={5*L+2*Wn_inv}
+
+MPK4 D4 C4 vdd vdd CMOSP W={Wkeeper} L={Lkeeper}
++ AS={2.5*L*Wkeeper} AD={2.5*L*Wkeeper}
++ PS={5*L+2*Wkeeper} PD={5*L+2*Wkeeper}
+
+CC1 C1 0 10f
+CC2 C2 0 10f
+CC3 C3 0 10f
+CC4 C4 0 10f
+
+.tran 10p 100n
+
+.control
+
+run
+
+set hcopypscolor=1
+set color0=white
+set color1=black
+
+set curplottitle = "Neha Ravula 2025102085"
+plot v(clk) v(C0) v(C1) v(C2) v(C3) v(C4)
+
+meas tran t_c4_eval TRIG v(C0) VAL=0.9 RISE=1
++ TARG v(C4) VAL=0.9 RISE=1
+
+meas tran t_c4_precharge TRIG v(clk) VAL=0.9 FALL=1
++ TARG v(C4) VAL=0.9 FALL=1
+
+print t_c4_eval
+print t_c4_precharge
+
+let isupply=-i(VDD)
+
+meas tran avg_current AVG isupply FROM=5n TO=100n
+
+let pwr=v(vdd)*isupply
+
+meas tran avg_power AVG pwr FROM=5n TO=100n
+
+print avg_current
+print avg_power
+
+.endc
+
+.end

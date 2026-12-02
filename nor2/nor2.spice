@@ -1,0 +1,22 @@
+* NGSPICE file created from nor2.ext - technology: scmos
+
+.subckt nor2 A B Y VDD GND
+M1000 a_7_47# A VDD VDD pfet w=9u l=0.18u
++  ad=4.86p pd=19.08u as=4.05p ps=18.9u
+M1001 Y B a_7_47# VDD pfet w=9u l=0.18u
++  ad=4.05p pd=18.9u as=0p ps=0u
+M1002 Y A GND GND nfet w=2.25u l=0.18u
++  ad=1.215p pd=5.58u as=2.025p ps=10.8u
+M1003 GND B Y GND nfet w=2.25u l=0.18u
++  ad=0p pd=0u as=0p ps=0u
+C0 Y VDD 0.19fF
+C1 VDD B 0.14fF
+C2 Y B 0.20fF
+C3 A GND 0.12fF
+C4 VDD A 0.14fF
+C5 Y GND 0.63fF
+C6 Y A 0.05fF
+C7 B GND 0.11fF
+C8 B A 0.07fF
+C9 VDD 0 0.02fF
+.ends
